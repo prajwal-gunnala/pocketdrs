@@ -12,7 +12,7 @@ Several phones are placed around a game. Each takes one role (live caller, 240 f
 
 > **Status:** pitch stage for the **iQOO Builders Cup 2026** (Open Innovation). **No prototype has been built yet.** The product and architecture docs describe design intent; every figure in them is sourced from `research/`.
 >
-> This repo started as **PocketDRS** (one phone, cricket + basketball). The deck and the PDFs in `docs/pdf/` still describe PocketDRS and have not been updated. How the idea changed: [`docs/01-ideation.md`](docs/01-ideation.md) §6.
+> This repo started as **PocketDRS** (one phone, cricket + basketball). How the idea changed: [`docs/01-ideation.md`](docs/01-ideation.md) §6.
 
 ## Contents
 
@@ -24,8 +24,8 @@ Several phones are placed around a game. Each takes one role (live caller, 240 f
 | [`research/00-validation-notes.md`](research/00-validation-notes.md) | Research index, what was verified, corrections, open gaps |
 | [`research/01`–`04`](research/) | Round 1: cricket competitors, basketball/multi-sport competitors, technical feasibility, market data |
 | [`research/05`–`10`](research/) | Round 2: cricket officiating, volleyball, basketball, multi-phone system, broadcast experience, training and market |
-| [`deck/`](deck/) | PocketDRS pitch deck (PDF + HTML source) — **not yet updated for DSS** |
-| [`docs/pdf/`](docs/pdf/) | PDF exports of the round-1 docs — **not yet updated for DSS** |
+| [`deck/DSS_Pitch_Deck.pdf`](deck/DSS_Pitch_Deck.pdf) | 11-slide DSS pitch deck (HTML source in `deck/src/pitch.html`) |
+| [`docs/pdf/`](docs/pdf/) | PDF exports of every doc and research file, plus the combined **DSS_Documentation.pdf** (`node docs/build/build.mjs`, after `npm ci` in `docs/build`) |
 | [`context/`](context/) | Original MotionIQ concept and earlier decks |
 
 ## Rebuild the deck
