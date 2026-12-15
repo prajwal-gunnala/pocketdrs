@@ -8,7 +8,7 @@
 ## 1. Problem
 
 - Professional review tech uses **6–10 dedicated high-speed cameras** (about 340 fps) and is reported to cost around **₹10 lakh per match day** in Indian domestic cricket. India's domestic cricket is only now discussing wider DRS use because of cost.
-- Grassroots sport is huge — e.g. **2.6M+ matches and ~13M cricketers** registered on a single scoring app (CricHeroes, 2022) — but has **no review technology**. Close calls end in arguments.
+- Grassroots sport is huge — **4.87M matches and 12.4M active players scored on a single app in 2025** (CricHeroes, company-reported), and tennis-ball (gully) matches outnumber leather-ball matches about **2.5 : 1** — but it has **no review technology**. Close calls end in arguments.
 - Almost everyone already carries a capable camera: **620M+ smartphone owners in India**.
 
 (Sources listed in §10.)
@@ -41,7 +41,7 @@ Optional **second phone** covers hidden angles (occlusion) and, later, enables 3
 |---|---|---|
 | Front-foot no-ball | Bowler's front-foot landing frame; is part of the foot behind the popping crease? | **MVP** |
 | Run-out | Bail-break frame; is bat or foot grounded behind the crease? | **MVP** |
-| Stumping | Same as run-out, keeper's side | **MVP** |
+| Stumping | Same as run-out, keeper's side; keeper/batter often occlude the view | Stretch |
 | LBW | Needs ball trajectory from 2+ calibrated phones | Roadmap |
 | Edges / catches | Audio + vision; hard | Not claimed |
 
@@ -50,8 +50,8 @@ Optional **second phone** covers hidden angles (occlusion) and, later, enables 3
 | Call | How | Scope |
 |---|---|---|
 | Make / miss + shot chart | Ball enters the rim zone from above and exits below; shot location from court map | **MVP** |
-| Travelling | Steps counted (pose) while the ball is held | **MVP** |
-| Double dribble | Two-hand hold followed by a new dribble | Stretch |
+| Travelling | Steps counted (pose) while the ball is held. No shipping product, public dataset or validated paper found — we'd be first, but it's experimental | Stretch (beta) |
+| Double dribble | Two-hand hold followed by a new dribble | Roadmap |
 | Contact fouls | Too subjective | Not claimed |
 
 ### Roadmap sports
@@ -72,17 +72,21 @@ Optional **second phone** covers hidden angles (occlusion) and, later, enables 3
 - No full ball-tracking/LBW from a single phone.
 - No subjective foul calls.
 
-## 6. Differentiation
+## 6. Competition and differentiation
 
-| | Pro ball tracking | Backyard review apps | Human only | **PocketDRS** |
-|---|---|---|---|---|
-| Cost | ~₹10 L / day | low | ₹0 | **₹0 extra** |
-| Hardware | 6–10 pro cameras | 2 devices | none | **1 phone (+1 optional)** |
-| Replay | ✓ | ✓ | — | **✓** |
-| Multi-sport | — | cricket only | ✓ | **✓** |
-| Explainable + UNSURE | partly | unknown | — | **✓** |
+Validated highlights (full detail in `research/01-…` and `research/02-…`):
 
-Detailed competitor list: `research/01-cricket-competitors.md`, `research/02-basketball-and-multisport-competitors.md`.
+| Product | What it is | Gap PocketDRS fills |
+|---|---|---|
+| Hawk-Eye (pro DRS) | 6–10 dedicated cameras, ~₹10 L per match day (reported) | Cost and hardware |
+| Khel.ai, V6 Sports | League DRS with installed cameras; Khel.ai processes in the cloud; claims no-ball/run-out automation | Needs installation; not for gully/turf games |
+| **Fulltrack AI** (Harvard-founded) | Single-phone cricket ball tracking; LBW review trial in Darwin (2026); DRS processed on servers (~90 s) | **Closest competitor.** LBW-focused, cloud-processed, cricket-only. We lead with on-device no-ball / run-out and multi-sport |
+| UMP | Backyard DRS app, needs 2 devices; listing last updated ~2021 | Appears dormant |
+| HowzApp | New single-video LBW app (2026) | LBW only, unproven |
+| HomeCourt, SportsVisio, ShotAI | Phone basketball make/miss and shot tracking | No violation calls, basketball-only |
+| SwingVision, Line Umpire, eyes3 | Phone line calling for tennis/pickleball (SwingVision reports 97% within 10 cm, company figure) | Proves single-phone officiating works; not cricket/basketball |
+
+**Positioning:** don't lead with LBW (Fulltrack owns it and it's the hardest call). Lead with **on-device, offline no-ball + run-out review with explainable replay and confidence**, plus basketball. The phone-DRS idea itself isn't new, so execution, honesty (UNSURE) and India's gully/turf market are the moat.
 
 ## 7. Business model
 - **Free** for casual games (limited reviews per match, watermark on clips).
@@ -103,7 +107,7 @@ Detailed competitor list: `research/01-cricket-competitors.md`, `research/02-bas
 |---|---|
 | 0–5 | Capture (CameraX high-speed), crease/court mapping |
 | 5–13 | Cricket: no-ball + run-out (+ stumping) |
-| 13–21 | Basketball: make/miss + travelling |
+| 13–21 | Basketball: make/miss + shot chart (travelling beta if time) |
 | 21–26 | Replay + verdict UI, overlays |
 | 26–30 | Testing on real clips, demo rehearsal |
 
@@ -119,3 +123,7 @@ Detailed competitor list: `research/01-cricket-competitors.md`, `research/02-bas
 - ICC fan survey via SBS: https://www.sbs.com.au/language/hindi/en/podcast-episode/cricket-has-over-1-billion-fans-90-in-the-indian-subcontinent-icc-survey/0kk1yaifv
 - BBC/Kantar women's cricket participation (ThePrint): https://theprint.in/sport/sharp-increase-in-indian-womens-participation-in-cricket-new-study/2878087
 - UMP backyard DRS app (App Store): https://apps.apple.com/au/app/ump/id1459216013
+- CricHeroes 2025 numbers: https://blog.cricheroes.com/?p=11809
+- Fulltrack AI DRS trial (ITWire): https://itwire.com/business-it-news/data/how-s-that-ai-umpiring-in-grassroots-cricket-isn%E2%80%99t-just-about-fairness-%E2%80%94-it%E2%80%99s-a-glimpse-of-sport%E2%80%99s-digital-future
+- Khel.ai (Sports Digest): https://sportsdigest.in/khel-ai-cloud-based-drs-cricket-technology/229220/amp/
+- SwingVision line calling (Tennis.com): https://www.tennis.com/news/articles/fair-play-swingvision-puts-its-electronic-line-calling-to-the-test-in-tournament-play

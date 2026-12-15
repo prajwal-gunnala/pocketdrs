@@ -4,8 +4,8 @@
 
 PocketDRS turns a phone on a tripod into a decision-review system for grassroots sport. It maps the crease or court, tracks the ball and players from a high-frame-rate clip, and returns a verdict with a confidence score and slow-motion replay — all on-device.
 
-- 🏏 **Cricket:** front-foot no-ball, run-out, stumping (LBW on the roadmap with 2 phones)
-- 🏀 **Basketball:** make/miss + shot chart, travelling (double dribble as stretch)
+- 🏏 **Cricket:** front-foot no-ball, run-out (stumping stretch; LBW on the roadmap with 2 phones)
+- 🏀 **Basketball:** make/miss + shot chart (travelling in beta, double dribble on the roadmap)
 - 🟣 **Roadmap:** invisible net for badminton & volleyball, kabaddi/kho-kho line calls, multi-phone 3D
 
 > **Status:** pitch stage for the **iQOO Builders Cup 2026**. No prototype has been built yet — this repo holds the pitch deck, product/architecture docs and research.
@@ -20,7 +20,8 @@ PocketDRS turns a phone on a tripod into a decision-review system for grassroots
 | [`docs/01-ideation.md`](docs/01-ideation.md) | How the idea evolved, team decisions, naming |
 | [`docs/02-product.md`](docs/02-product.md) | Problem, users, features, scope, business model |
 | [`docs/03-architecture.md`](docs/03-architecture.md) | System design, decision logic, stack, risks |
-| [`research/`](research/) | Competitor, market and technical-feasibility research with sources |
+| [`research/00-validation-notes.md`](research/00-validation-notes.md) | Research index + which claims were independently verified |
+| [`research/`](research/) | 4 reports: cricket competitors, basketball/multi-sport competitors, technical feasibility, market data |
 | [`context/`](context/) | Original MotionIQ concept and earlier deck versions |
 
 ## Rebuild the deck

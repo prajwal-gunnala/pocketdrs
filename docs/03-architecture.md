@@ -9,11 +9,11 @@
 ┌──────────┐   ┌──────────┐   ┌────────────────┐   ┌──────────────┐   ┌──────────┐
 │ Capture  │ → │   Map    │ → │ Detect + Track │ → │ Rules Engine │ → │ Verdict  │
 │ 120–240  │   │ crease / │   │ YOLO nano      │   │ decisive     │   │ replay + │
-│ fps clip │   │ court    │   │ ByteTrack      │   │ frame, line  │   │ overlay, │
+│ fps clip │   │ court    │   │ ball: physics  │   │ frame, line  │   │ overlay, │
 │ buffer   │   │ model    │   │ MediaPipe Pose │   │ geometry,    │   │ phone/TV │
 └──────────┘   └──────────┘   └────────────────┘   │ confidence   │   └──────────┘
                                                     └──────────────┘
-        optional 2nd phone ── Wi-Fi Direct (clock sync + landmarks/detections) ──┘
+        optional 2nd phone ── Wi-Fi hotspot, software clock sync (libsoftwaresync-style) ──┘
 ```
 
 Everything runs **on the phone**. No video is uploaded.
@@ -25,16 +25,16 @@ Everything runs **on the phone**. No video is uploaded.
 | Capture | High-speed recording into a rolling buffer (last ~5–8 s); normal-rate preview | Kotlin, **CameraX 1.5 high-speed API** (experimental; check `Recorder.getHighSpeedVideoCapabilities()`), Camera2 fallback |
 | Map | User taps crease ends / rim / court corners; builds a line or homography model; stability check via IMU | OpenCV (`findHomography`), phone gyroscope |
 | Detect | Ball, stumps, bails, bat, rim, backboard | **Ultralytics YOLO nano**, exported with `format="litert"`, INT8, GPU/NPU delegate |
-| Track | Associate detections across frames; fill short gaps | **ByteTrack** (or BoTSORT) + simple Kalman filter |
+| Track | Ball: per-frame detection + physics/trajectory fitting (TrackNet-style heatmap model as upgrade). Players: ID tracking | Ball: detection + ballistic/Kalman fit, **TrackNet-style** model later. Players: **ByteTrack**. (Research: Kalman/ByteTrack drift 31–114 px on small fast balls, so not used alone for the ball.) |
 | Pose | Feet, ankles, hands for no-ball, grounding, travelling | **MediaPipe Pose Landmarker** (33 landmarks + visibility) |
 | Rules engine | Sport-specific event detection and decisions | Kotlin; explicit, explainable rules |
 | Verdict UI | Replay scrubber, overlay, verdict, confidence, share | Jetpack Compose; MediaCodec for clip export |
 | TV (optional) | Show replays on a venue screen | HDMI via Presentation API if the phone supports video out; else Android TV companion app over Wi-Fi |
-| Multi-phone (roadmap/stretch) | Clock sync, shared calibration, fusion | Wi-Fi Direct / NSD; NTP-style offset estimation; OpenCV ChArUco calibration; triangulation |
+| Multi-phone (roadmap/stretch) | Clock sync, shared calibration, fusion | Leader/client over Wi-Fi hotspot with software sync — Google Research's **libsoftwaresync** reports < 250 µs (well under one 240 fps frame = 4.17 ms); OpenCV ChArUco calibration; triangulation |
 
 ## 3. Key design decisions
 
-1. **Record, then analyse.** CameraX high-speed sessions keep the preview at ~30 fps while the video stream records at 120/240 fps. We therefore analyse the stored high-fps clip **after an appeal** rather than live. This fits the review workflow and avoids real-time limits.
+1. **Record, then analyse.** CameraX high-speed sessions keep the preview at ~30 fps while the video stream records at 120/240 fps, and live frame access (ImageReader) is reported as unsupported in high-speed sessions. We therefore decode and analyse the stored high-fps clip **after an appeal** rather than live. This fits the review workflow and avoids real-time limits.
 2. **Region of interest.** We crop around the stumps / crease or rim before detection, so small balls cover more pixels and inference is faster.
 3. **Rules decide, models only perceive.** Every verdict is traceable to a frame and a geometric test. No LLM in the decision path.
 4. **Confidence gating.** Low landmark visibility, motion blur, occlusion or a moved tripod → **UNSURE**.
