@@ -31,6 +31,24 @@ class RuleEngineTest {
         assertEquals(VerdictType.UNSURE, v.type)
     }
 
+    // Whole-foot rule (Law 21.5.2): fair if any part of the foot lands behind the line.
+    @Test fun heelBehindToeOverIsFair() {
+        val heel = NPoint(0.5f, 0.45f); val toe = NPoint(0.5f, 0.58f)
+        val v = engine.judgeFoot(listOf(heel, toe), a, b, 0.9f, beyondSign = 1)
+        assertEquals(VerdictType.FAIR_DELIVERY, v.type)
+    }
+
+    @Test fun wholeFootBeyondIsNoBall() {
+        val heel = NPoint(0.5f, 0.52f); val toe = NPoint(0.5f, 0.64f)
+        val v = engine.judgeFoot(listOf(heel, toe), a, b, 0.9f, beyondSign = 1)
+        assertEquals(VerdictType.NO_BALL, v.type)
+    }
+
+    @Test fun noFootPointsIsUnsure() {
+        val v = engine.judgeFoot(emptyList(), a, b, 0.9f, beyondSign = 1)
+        assertEquals(VerdictType.UNSURE, v.type)
+    }
+
     @Test fun exactlyAtThresholdIsDecided() {
         val v = engine.judge(NPoint(0.5f, 0.4f), a, b, 0.6f, beyondSign = 1)
         assertEquals(VerdictType.FAIR_DELIVERY, v.type)

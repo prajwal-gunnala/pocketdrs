@@ -4,6 +4,8 @@ import android.content.Context
 import androidx.camera.core.CameraSelector
 import androidx.camera.core.ImageAnalysis
 import androidx.camera.core.Preview
+import androidx.camera.core.resolutionselector.AspectRatioStrategy
+import androidx.camera.core.resolutionselector.ResolutionSelector
 import androidx.camera.lifecycle.ProcessCameraProvider
 import androidx.camera.video.Quality
 import androidx.camera.video.QualitySelector
@@ -32,11 +34,17 @@ fun CameraPreview(
         val future = ProcessCameraProvider.getInstance(context)
         future.addListener({
             val provider = future.get()
-            val preview = Preview.Builder().build().also { it.setSurfaceProvider(view.surfaceProvider) }
+            // Preview and analysis both 16:9, matching the 16:9 FrameBox and Quality.HD video, so a
+            // tap at (x, y) in the box is the same normalized point in the analysed frame.
+            // (CameraX defaults to 4:3, which pillarboxes the preview and shifts the crease line.)
+            val ratio = ResolutionSelector.Builder()
+                .setAspectRatioStrategy(AspectRatioStrategy.RATIO_16_9_FALLBACK_AUTO_STRATEGY).build()
+            val preview = Preview.Builder().setResolutionSelector(ratio).build().also { it.setSurfaceProvider(view.surfaceProvider) }
             provider.unbindAll()
             val useCases = mutableListOf<androidx.camera.core.UseCase>(preview)
             if (analyzer != null) {
                 val ia = ImageAnalysis.Builder()
+                    .setResolutionSelector(ratio)
                     .setBackpressureStrategy(ImageAnalysis.STRATEGY_KEEP_ONLY_LATEST).build()
                 ia.setAnalyzer(java.util.concurrent.Executors.newSingleThreadExecutor(), analyzer)
                 useCases += ia

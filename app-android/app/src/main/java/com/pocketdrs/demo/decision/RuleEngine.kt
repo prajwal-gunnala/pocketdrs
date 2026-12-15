@@ -42,6 +42,35 @@ class RuleEngine(private val minConfidence: Float = 0.6f, private val maxOcclusi
         }
     }
 
+    /**
+     * Front-foot no-ball on the whole foot, as the Law reads (MCC Law 21.5.2): the delivery is
+     * fair if **some part** of the front foot, grounded or raised, lands behind the popping
+     * crease. It is a no-ball only when **every** point of the foot is beyond the line.
+     * A foot that lands behind the line and then slides over it is still fair, so pass the
+     * points from the landing frame only.
+     *
+     * @param footPoints outline points of the front foot in the landing frame (e.g. heel and
+     *   toe from a pose model, or the corners of a foot box), normalized
+     */
+    fun judgeFoot(
+        footPoints: List<NPoint>,
+        creaseA: NPoint,
+        creaseB: NPoint,
+        detectionConfidence: Float,
+        occlusion: Float = 0f,
+        beyondSign: Int = 1,
+    ): Verdict {
+        if (footPoints.isEmpty() || occlusion > maxOcclusion || detectionConfidence < minConfidence) {
+            return Verdict(VerdictType.UNSURE, detectionConfidence.coerceIn(0f, 1f), "view blocked · players decide")
+        }
+        val allBeyond = footPoints.all { signedSide(it, creaseA, creaseB) * beyondSign > 0f }
+        return if (allBeyond) {
+            Verdict(VerdictType.NO_BALL, detectionConfidence, "no part of the front foot behind the crease")
+        } else {
+            Verdict(VerdictType.FAIR_DELIVERY, detectionConfidence, "part of the front foot behind the crease")
+        }
+    }
+
     /** Cross product sign: which side of line A->B the point is on. */
     fun signedSide(p: NPoint, a: NPoint, b: NPoint): Float =
         (b.x - a.x) * (p.y - a.y) - (b.y - a.y) * (p.x - a.x)
