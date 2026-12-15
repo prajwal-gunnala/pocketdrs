@@ -36,3 +36,41 @@ Research was split across four parallel research agents (smaller model). Each wr
 - No basketball participation figure for India.
 - Several paywalled market reports seen only as summaries (marked in 04).
 - On-device latency for Pose Landmarker / YOLO on the iQOO 16 must be measured.
+
+---
+
+## Round 2 (Dec 15, 2026) — DSS research
+
+Six more research agents each wrote one report, building on files 01–04 without repeating them.
+
+| File | Topic |
+|---|---|
+| [05-cricket-officiating.md](05-cricket-officiating.md) | Every cricket call: MCC Laws, pro tech (Hawk-Eye, UltraEdge, ECB DRS 2026), phone feasibility, LBW, edges, catches, boundaries, gully rules |
+| [06-volleyball.md](06-volleyball.md) | Volleyball tracking, automated in/out, invisible-net geometry and novelty, net touch, India |
+| [07-basketball.md](07-basketball.md) | FIBA / 3x3 rules, NBA automated officiating, phone feasibility per call, India |
+| [08-multi-phone-system.md](08-multi-phone-system.md) | iQOO 16, clock sync, offline networking, shared map, live detection vs high-speed capture, latency, heat, privacy |
+| [09-broadcast-experience.md](09-broadcast-experience.md) | AI commentary, on-device LLMs, Indian-language TTS, voice review, highlights, scoreboards, TV, streaming |
+| [10-training-and-market.md](10-training-and-market.md) | Camera training/exergame products and evidence; competitors; Indian market and prices |
+
+### How round 2 was checked
+- Every figure in these files carries a tag: [F] read on a fetched page, [S] search snippet only, [SELF] company claim, [CALC]/[DERIVED]/[ARITH] the agent's own arithmetic, [INF] inference.
+- **Unlike round 1, the claims were not independently re-searched by a reviewer.** The session's shared web-search limit (200) ran out during round 2. The figures used in `docs/` were checked against the text of these reports only.
+- Search coverage was uneven: `07-basketball.md` got 5 searches and relied on page fetches; `05-`, `06-`, `08-`, `10-` ran out near the end. "Not found" in these files means "not found in a limited pass".
+
+### Corrections to round 1 (from round 2)
+1. Crick-net (cited in 03 for waist-high no-balls) was withdrawn by its author in Jan 2021 [F] — `05-`.
+2. ECB DRS 2026 already lists "Auto No ball" for front-foot calls [F] — `05-`.
+3. The MCC 2026 Laws are in force from October 2026; the rules engine should target them [F] — `05-`.
+4. UMP's second device is an "Audio Recorder", so UMP is prior art for multi-phone audio edge detection [S] — `05-`.
+5. In high-speed sessions auto-exposure is forced, so "short exposure to cut blur" at 240 fps is not possible [F] — `08-`.
+6. libsoftwaresync is Pixel-only and its repo was archived in April 2026; newer methods (UDP ping, RecSync) work across devices [F] — `08-`.
+7. Multi-phone officiating exists at pro level (Genius Sports Dragon, 28+ iPhones per Premier League stadium) [F] — `10-`.
+8. HomeCourt and Active Arcade have not been updated since 2022 [F] — `10-`.
+
+### Open gaps after round 2
+- **Cricket:** phone or two-camera LBW accuracy; tennis/tape-ball bounce studies; grounded-catch and boundary detection papers; high-fps tennis-ball datasets; protective phone mounts.
+- **Volleyball:** full patent search for virtual nets; Goodminton's method; Kumari 2022 double-contact paper; national participation figures.
+- **Basketball:** 2025–26 apps calling violations; last-touch and foul-detection papers; India participation and court counts.
+- **System:** iQOO 16 third-party high-speed access and video out; measured end-to-end call latency; 60–90 min heat test; Nearby Connections figures.
+- **Experience:** Indian-language quality of small on-device LLMs; keyword spotting in ground noise; wired TV latency; local-stream viewership.
+- **Market:** tennis-ball DRS rental prices; tournament entry fees; share of Indian phones that record 120/240 fps.

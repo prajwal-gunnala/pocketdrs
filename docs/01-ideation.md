@@ -1,4 +1,4 @@
-# 01 · Ideation — how we got to PocketDRS
+# 01 · Ideation — from MotionIQ to PocketDRS to DSS
 
 > Status: pitch stage (iQOO Builders Cup 2026 submission). No prototype built yet.
 
@@ -69,3 +69,24 @@ We wanted the name to say "DRS" so any cricket fan instantly understands it.
 3. **On-device** — video never leaves the phone; works offline.
 4. **Assist, don't replace** — the human umpire makes the final call.
 5. **Narrow MVP, big roadmap** — demo two sports well; pitch the rest.
+
+## 6. From PocketDRS to DSS (Dec 15, 2026)
+
+A second round of team discussion and research (`research/05`–`10`) changed the product. This section records the decisions and the evidence each one rests on. Decisions are the team's; evidence is cited.
+
+| Decision | PocketDRS | DSS | Evidence / reason |
+|---|---|---|---|
+| Name | PocketDRS | **DSS — DRS for Street Sports** | Team decision. "DRS" kept so cricket fans understand it at once. |
+| Phones | One phone; second optional | **Several phones, each with a role** (caller, recorder, hub, equipment) | Android high-speed sessions give no live frames and force auto-exposure, so one phone can't make live calls and record 240 fps [F] — `08-multi-phone-system.md` |
+| Kinds of calls | One verdict per appeal | **Instant calls** (objective geometry, whistle on every phone) and **review calls** (slow-mo, confidence band, umpire's call, UNSURE) | Pros automate only objective calls and keep others for human review [F] — `05-`, `06-`, `07-` |
+| Sports in the build | Cricket + basketball | **Cricket + volleyball + basketball** | Team decision. Volleyball added for the invisible net; basketball kept for scoring and clocks |
+| Cricket scope | No-ball + run-out (stumping stretch, LBW roadmap) | Full umpiring team incl. edges, boundaries, waist-high no-ball, **LBW as a review** | LBW kept as review only: no published phone LBW accuracy, and pros don't overturn far-from-stumps LBWs [F] — `05-`. Most gully games drop LBW [F], so it is a switchable rule |
+| Volleyball | Roadmap ("ball leaves the frame") | **Built**: invisible net, real-net touch sensing, virtual lines | Several phones cover the frame problem; horizon geometry and phone tilt error support the net [F] — `06-` |
+| Basketball scope | Make/miss, travelling beta | Make/miss, 2 vs 3, clear-the-ball, clocks, out of bounds as instant; last touch, travelling, fouls as review | NBA uses a sensor ball for touches; FIBA bars travel challenges [F] — `07-` |
+| Broadcast layer | Not in scope | Spoken calls, offline commentary in Indian languages, scoreboard, TV, highlights | No offline Indian-language commentary for local matches found [F] — `09-` |
+| Practice / training | Dropped | **Practice mode tied to match calls** + sport-based motion games | Generic camera games already exist in India (RallyCade 100K+, Shadow Cricket) [F/S], so only drills tied to officiated data are pitched as different — `10-` |
+| Principles | Explainable, UNSURE, on-device, assist, narrow MVP (two sports) | Principles 1–4 **kept**; principle 5 replaced: three sports in the build | Team decision |
+
+### Novelty wording after research
+- Use: "first phone-only invisible net for volleyball we found"; "no consumer product found that fuses a few user-owned phones into one decision for grassroots sport".
+- Don't use: "first virtual net" (US7771295, 2008, lapsed; Goodminton) or "first multi-phone officiating" (Genius Sports Dragon, 28+ iPhones per Premier League stadium) [F] — `06-`, `10-`.
