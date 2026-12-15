@@ -1,0 +1,99 @@
+# 03 · Architecture — PocketDRS
+
+> Status: design for the pitch. Figures marked *target* are to be measured on device.
+> Evidence for each choice: `research/03-technical-feasibility.md`.
+
+## 1. Overview
+
+```
+┌──────────┐   ┌──────────┐   ┌────────────────┐   ┌──────────────┐   ┌──────────┐
+│ Capture  │ → │   Map    │ → │ Detect + Track │ → │ Rules Engine │ → │ Verdict  │
+│ 120–240  │   │ crease / │   │ YOLO nano      │   │ decisive     │   │ replay + │
+│ fps clip │   │ court    │   │ ByteTrack      │   │ frame, line  │   │ overlay, │
+│ buffer   │   │ model    │   │ MediaPipe Pose │   │ geometry,    │   │ phone/TV │
+└──────────┘   └──────────┘   └────────────────┘   │ confidence   │   └──────────┘
+                                                    └──────────────┘
+        optional 2nd phone ── Wi-Fi Direct (clock sync + landmarks/detections) ──┘
+```
+
+Everything runs **on the phone**. No video is uploaded.
+
+## 2. Components
+
+| Layer | Responsibility | Technology |
+|---|---|---|
+| Capture | High-speed recording into a rolling buffer (last ~5–8 s); normal-rate preview | Kotlin, **CameraX 1.5 high-speed API** (experimental; check `Recorder.getHighSpeedVideoCapabilities()`), Camera2 fallback |
+| Map | User taps crease ends / rim / court corners; builds a line or homography model; stability check via IMU | OpenCV (`findHomography`), phone gyroscope |
+| Detect | Ball, stumps, bails, bat, rim, backboard | **Ultralytics YOLO nano**, exported with `format="litert"`, INT8, GPU/NPU delegate |
+| Track | Associate detections across frames; fill short gaps | **ByteTrack** (or BoTSORT) + simple Kalman filter |
+| Pose | Feet, ankles, hands for no-ball, grounding, travelling | **MediaPipe Pose Landmarker** (33 landmarks + visibility) |
+| Rules engine | Sport-specific event detection and decisions | Kotlin; explicit, explainable rules |
+| Verdict UI | Replay scrubber, overlay, verdict, confidence, share | Jetpack Compose; MediaCodec for clip export |
+| TV (optional) | Show replays on a venue screen | HDMI via Presentation API if the phone supports video out; else Android TV companion app over Wi-Fi |
+| Multi-phone (roadmap/stretch) | Clock sync, shared calibration, fusion | Wi-Fi Direct / NSD; NTP-style offset estimation; OpenCV ChArUco calibration; triangulation |
+
+## 3. Key design decisions
+
+1. **Record, then analyse.** CameraX high-speed sessions keep the preview at ~30 fps while the video stream records at 120/240 fps. We therefore analyse the stored high-fps clip **after an appeal** rather than live. This fits the review workflow and avoids real-time limits.
+2. **Region of interest.** We crop around the stumps / crease or rim before detection, so small balls cover more pixels and inference is faster.
+3. **Rules decide, models only perceive.** Every verdict is traceable to a frame and a geometric test. No LLM in the decision path.
+4. **Confidence gating.** Low landmark visibility, motion blur, occlusion or a moved tripod → **UNSURE**.
+5. **Single phone first.** The second phone is optional and used for occlusion, never required for MVP calls.
+
+## 4. Decision logic
+
+### 4.1 Cricket — setup
+Phone side-on, square to the popping crease (square-leg position). Two taps define the crease line in image space. Because the camera is aligned with the crease, the crease is a near-straight line and "behind the line" becomes a side-of-line test.
+
+### 4.2 Front-foot no-ball
+1. Track the bowler's front-foot landmarks (heel, foot index) through the delivery stride.
+2. **Landing frame** = first frame where the foot's downward velocity drops to ~0 after descent.
+3. Legal if **any part of the foot** (heel landmark / foot box) is behind the crease line at landing.
+4. Confidence from landmark visibility, number of frames around landing and distance to the line.
+
+### 4.3 Run-out / stumping
+1. **Bail-break frame t\*** — first frame where the bail box moves off the stumps (detector + frame differencing inside the stumps ROI).
+2. At t\*: is the bat tip (bat detector) or the batter's foot (pose) **grounded behind** the line?
+3. Grounded = contact with the ground plane near the crease line (vertical position + low velocity).
+4. Output the decisive frame with overlay.
+
+### 4.4 Basketball — make / miss
+1. Map the rim ellipse from the user's tap + rim detector.
+2. Track the ball; **MADE** if the ball centre passes **downward through the rim zone** (above → inside → below, within the rim width). Handles net occlusion by checking re-appearance below the rim with downward velocity.
+3. Shot location: shooter's feet (pose) projected onto the court map via homography → shot chart.
+
+### 4.5 Travelling (and double dribble — stretch)
+1. Ball state per frame: *held* (ball near both/one hand, not bouncing) vs *dribbling* (ball bounces, separated from hands).
+2. Count pivot-foot steps (ankle landmarks: lift + replant) while the ball is held; > allowed steps → TRAVEL.
+3. Double dribble: dribble → two-hand hold → dribble again.
+
+## 5. Performance targets (to be measured)
+
+| Metric | Target |
+|---|---|
+| Appeal → verdict | < 10 s |
+| Detector speed (YOLO nano INT8, phone GPU) | ~10 ms / frame (Ultralytics reports ~9–11 ms for YOLO26n on a recent Android GPU) |
+| Pose landmarker | measure on device (no official Android fps figure) |
+| Capture | 120–240 fps where supported; fall back to 60 fps with lower confidence |
+
+## 6. Data and models
+- Start from public datasets (cricket ball, stumps, bat, basketball, rim) — see `research/03-technical-feasibility.md` for candidates and licences.
+- Fine-tune YOLO nano; augment for motion blur, low light, tennis/rubber balls (gully cricket uses tennis balls).
+- Collect our own labelled clips at local turfs and courts.
+
+## 7. Risks and mitigations
+
+| Risk | Mitigation |
+|---|---|
+| Motion blur on fast deliveries | High fps, short exposure in daylight, ROI crop |
+| Phone doesn't support 240 fps | Runtime capability check; 120/60 fps fallback with lower confidence |
+| Occlusion (umpire, players) | Second phone; UNSURE when hidden |
+| Tripod bumped after mapping | IMU stability check; ask to re-map |
+| Lighting (evening turfs) | Exposure control; UNSURE threshold |
+| No USB-C video out on phone | Android TV companion app over Wi-Fi |
+| Mistaken verdicts hurt trust | Always show the frame + line; human confirms |
+
+## 8. Open questions to verify before the build
+- iQOO 16: high-speed (240 fps) support via CameraX, USB-C video-out support, NPU delegate availability.
+- Real on-device speed of Pose Landmarker and YOLO nano on the target phone.
+- Best public dataset licences for commercial use.

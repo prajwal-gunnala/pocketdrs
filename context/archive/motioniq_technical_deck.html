@@ -1,0 +1,463 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>MotionIQ — Technical Pitch Deck</title>
+<style>
+  @page { size: 1600px 900px; margin: 0; }
+  :root{
+    --bg:#0a0e19; --panel:#121829; --panel2:#171e33; --line:#273150; --text:#e8ebf5; --muted:#9aa3bd; --dim:#6b7493;
+    --violet:#a78bfa; --teal:#5eead4; --amber:#fbbf24; --green:#86efac; --pink:#f9a8d4;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html,body{background:var(--bg)}
+  body{font-family:"Inter","Noto Sans",sans-serif;color:var(--text);-webkit-print-color-adjust:exact;print-color-adjust:exact}
+  .slide{width:1600px;height:900px;position:relative;overflow:hidden;padding:44px 60px 52px;page-break-after:always;break-after:page;
+    background:radial-gradient(1200px 600px at 100% 0%, rgba(167,139,250,.10), transparent 60%), var(--bg)}
+  .slide:last-child{page-break-after:auto;break-after:auto}
+  .topbar{position:absolute;left:0;top:0;right:0;height:6px;background:linear-gradient(90deg,var(--violet),var(--teal) 45%,var(--amber) 75%,var(--green))}
+  .kicker{font-size:14px;letter-spacing:.16em;text-transform:uppercase;color:var(--teal);font-weight:700}
+  h1{font-size:76px;font-weight:800;letter-spacing:-.02em;line-height:1}
+  h2{font-size:38px;font-weight:800;letter-spacing:-.01em;margin:6px 0 4px}
+  .sub{color:var(--muted);font-size:17.5px;line-height:1.45;max-width:1300px}
+  h3{font-size:19px;font-weight:700;margin-bottom:8px}
+  h4{font-size:14px;letter-spacing:.1em;text-transform:uppercase;color:var(--dim);font-weight:700;margin-bottom:8px}
+  p,li{font-size:16px;line-height:1.5;color:#cfd5e6}
+  ul{list-style:none}
+  ul.b li{position:relative;padding-left:14px;margin-bottom:5px}
+  ul.b li:before{content:"";position:absolute;left:0;top:8px;width:6px;height:6px;border-radius:50%;background:var(--violet)}
+  b,strong{color:#fff;font-weight:700}
+  code,.mono{font-family:"JetBrains Mono","DejaVu Sans Mono",monospace;font-size:14px;color:#d7dcff;background:#1c2440;border-radius:4px;padding:1px 5px}
+  .card{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:16px 18px}
+  .footer{position:absolute;left:60px;right:60px;bottom:18px;display:flex;justify-content:space-between;font-size:12px;color:var(--dim);letter-spacing:.04em}
+  .tag{display:inline-block;font-size:11px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;padding:3px 8px;border-radius:999px;border:1px solid currentColor}
+  .c-teal{color:var(--teal)} .c-violet{color:var(--violet)} .c-amber{color:var(--amber)} .c-green{color:var(--green)} .c-pink{color:var(--pink)}
+  .bt{border-top:3px solid} .bt.teal{border-top-color:var(--teal)} .bt.violet{border-top-color:var(--violet)} .bt.amber{border-top-color:var(--amber)} .bt.green{border-top-color:var(--green)}
+  table{border-collapse:collapse;width:100%}
+  td,th{font-size:15px;line-height:1.42;text-align:left;padding:7px 9px;border-bottom:1px solid var(--line);vertical-align:top;color:#cfd5e6}
+  th{color:var(--dim);font-size:12.5px;letter-spacing:.08em;text-transform:uppercase}
+  .grid{display:grid;gap:16px}
+  .note{font-size:13.5px;color:var(--dim);line-height:1.45}
+  .pill{display:inline-block;background:#1c2440;border:1px solid var(--line);border-radius:8px;padding:5px 10px;font-size:14px;margin:0 7px 7px 0;color:#d7dcff}
+  .s3 td{padding:5px 9px;font-size:14.5px} .s3 .card{padding:13px 16px}
+  .arrow{color:var(--dim);font-size:20px;display:flex;align-items:center;justify-content:center}
+</style>
+</head>
+<body>
+
+<!-- ============ SLIDE 1: COVER + PROBLEM + SOLUTION ============ -->
+<section class="slide">
+  <div class="topbar"></div>
+  <div class="grid" style="grid-template-columns:1.05fr 1fr;gap:40px;height:100%">
+    <div style="display:flex;flex-direction:column">
+      <div class="kicker">Concept &amp; technical proposal · iQOO Builders Cup 2026</div>
+      <h1 style="margin-top:18px">Motion<span class="c-violet">IQ</span></h1>
+      <div style="font-size:30px;font-weight:700;margin-top:14px;line-height:1.25">One phone.<br>Your <span class="c-teal">coach</span>, your <span class="c-violet">console</span>, your <span class="c-amber">umpire</span> — and your <span class="c-green">nutrition guide</span>.</div>
+      <p class="sub" style="margin-top:16px;font-size:16.5px">A phone-first, <b>on-device vision AI platform</b> that tracks human movement with the camera you already own. It corrects exercise form, turns the TV into a motion-controlled cardio console, assists close calls in street cricket, and converts what you actually did today into personalised food targets.</p>
+
+      <div class="card" style="margin-top:22px">
+        <h4>The problem</h4>
+        <ul class="b">
+          <li><b>Good coaching is out of reach.</b> Trainers, gyms and sports analytics are expensive and concentrated in big cities.</li>
+          <li><b>Fitness apps count, they don't understand.</b> Reps get logged; bad technique goes uncorrected and leads to plateaus and strain.</li>
+          <li><b>Home cardio is boring.</b> Motion gaming normally needs a dedicated console or depth sensor.</li>
+          <li><b>Local cricket has no replay tech.</b> Tight no-balls and run-outs end in arguments, not decisions.</li>
+          <li><b>Diet advice ignores activity.</b> Generic, BMI-only plans don't know what you burned today — and misjudge athletes.</li>
+        </ul>
+      </div>
+    </div>
+
+    <div style="display:flex;flex-direction:column;gap:14px;padding-top:6px">
+      <h4 style="margin:0">The solution — four experiences, one vision engine</h4>
+      <div class="grid" style="grid-template-columns:1fr 1fr;gap:12px">
+        <div class="card bt teal"><span class="tag c-teal">Coach</span><h3 style="margin-top:8px">AI form coach</h3><p>Tracks joints, detects one form issue, speaks one cue, then <b>verifies the next rep improved</b>.</p></div>
+        <div class="card bt violet"><span class="tag c-violet">Play</span><h3 style="margin-top:8px">TV motion games</h3><p>Phone sits on the TV; your body is the controller. Run, jump, duck and punch for <b>gamified cardio</b>.</p></div>
+        <div class="card bt amber"><span class="tag c-amber">Umpire</span><h3 style="margin-top:8px">Street-cricket assist</h3><p>Tripod phone at the crease: <b>front-foot no-ball &amp; run-out</b> calls with slow-mo replay and a confidence score.</p></div>
+        <div class="card bt green"><span class="tag c-green">Fuel</span><h3 style="margin-top:8px">Activity-aware nutrition</h3><p>Body profile + <b>calories actually burned in-app</b> → daily calorie, protein targets and Indian meal ideas.</p></div>
+      </div>
+      <div class="card" style="background:linear-gradient(90deg,rgba(167,139,250,.16),rgba(94,234,212,.10));text-align:center;padding:12px">
+        <p style="font-size:15px"><b>Shared Motion Engine</b> · pose &amp; object tracking · joint angles · events · confidence — <b>runs 100% on the phone</b></p>
+      </div>
+      <div class="card">
+        <h4>What's genuinely new</h4>
+        <div class="grid" style="grid-template-columns:1fr 1fr;gap:8px 18px">
+          <p><span class="c-teal">①</span> <b>Closed-loop coaching</b> — observe → cue → re-measure, not just rep counting.</p>
+          <p><span class="c-violet">②</span> <b>Phone as console</b> — no controller, sensor bar or extra hardware.</p>
+          <p><span class="c-amber">③</span> <b>DRS-style tools for gully cricket</b> on a ₹0 extra budget.</p>
+          <p><span class="c-green">④</span> <b>Movement ↔ food loop</b> — tracked effort drives what you eat.</p>
+          <p><span class="c-pink">⑤</span> <b>Multi-phone coverage</b> — several phones fuse into one 3D view of a space.</p>
+          <p><span class="c-teal">⑥</span> <b>Private by design</b> — video never leaves the device; works offline.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div class="footer"><span>MotionIQ · Technical pitch deck</span><span>01 / 06</span></div>
+</section>
+
+<!-- ============ SLIDE 2: HOW IT WORKS ============ -->
+<section class="slide">
+  <div class="topbar"></div>
+  <div class="kicker">02 · How it works</div>
+  <h2>Three physical setups, one daily loop</h2>
+  <p class="sub">The same app adapts to where the phone is placed. Every setup runs the same on-device Motion Engine; only the experience layer changes.</p>
+
+  <div class="grid" style="grid-template-columns:repeat(3,1fr);margin-top:18px;gap:18px">
+    <!-- Setup A -->
+    <div class="card bt violet">
+      <span class="tag c-violet">Setup A · Living room</span>
+      <h3 style="margin-top:8px">Phone on the TV → Coach + Play</h3>
+      <svg viewBox="0 0 420 150" width="100%" height="140" style="margin:4px 0 8px">
+        <rect x="20" y="30" width="190" height="105" rx="6" fill="#1c2440" stroke="#a78bfa" stroke-width="2"/>
+        <rect x="95" y="18" width="40" height="13" rx="3" fill="#5eead4"/>
+        <text x="115" y="12" fill="#5eead4" font-size="11" text-anchor="middle" font-family="Inter">phone (rear cam)</text>
+        <text x="115" y="80" fill="#cfd5e6" font-size="13" text-anchor="middle" font-family="Inter">game / coach UI</text>
+        <text x="115" y="98" fill="#9aa3bd" font-size="11" text-anchor="middle" font-family="Inter">via HDMI or cast</text>
+        <path d="M140 26 L300 60" stroke="#5eead4" stroke-dasharray="4 4"/>
+        <path d="M140 26 L300 140" stroke="#5eead4" stroke-dasharray="4 4"/>
+        <circle cx="330" cy="50" r="11" fill="none" stroke="#e8ebf5" stroke-width="2"/>
+        <path d="M330 61 L330 100 M330 72 L306 88 M330 72 L356 60 M330 100 L312 136 M330 100 L350 136" stroke="#e8ebf5" stroke-width="2.5" fill="none" stroke-linecap="round"/>
+        <text x="330" y="148" fill="#9aa3bd" font-size="11" text-anchor="middle" font-family="Inter">2–3 m away</text>
+      </svg>
+      <ul class="b">
+        <li><b>Mount</b> on TV top/stand; rear camera faces the user (better sensor; phone screen not needed).</li>
+        <li><b>Frame check:</b> full body visible, lighting OK, else voice: “step back”.</li>
+        <li><b>Pick:</b> guided workout (Coach) or a motion game (Play).</li>
+        <li><b>Live:</b> skeleton overlay, reps, score and voice cues on the big screen.</li>
+        <li><b>After:</b> session report; calories burned sent to Fuel.</li>
+      </ul>
+    </div>
+    <!-- Setup B -->
+    <div class="card bt amber">
+      <span class="tag c-amber">Setup B · Ground</span>
+      <h3 style="margin-top:8px">Tripod at the crease → Umpire</h3>
+      <svg viewBox="0 0 420 150" width="100%" height="140" style="margin:4px 0 8px">
+        <rect x="70" y="20" width="280" height="120" rx="4" fill="#1a2a1f" stroke="#2f4a37"/>
+        <line x1="210" y1="20" x2="210" y2="140" stroke="#fbbf24" stroke-width="3"/>
+        <text x="216" y="34" fill="#fbbf24" font-size="11" font-family="Inter">popping crease</text>
+        <rect x="150" y="70" width="10" height="22" fill="#e8ebf5"/>
+        <text x="155" y="108" fill="#9aa3bd" font-size="11" text-anchor="middle" font-family="Inter">stumps</text>
+        <rect x="203" y="140" width="14" height="8" fill="#5eead4"/>
+        <path d="M210 140 L210 152" stroke="#5eead4" stroke-width="2"/>
+        <text x="300" y="132" fill="#5eead4" font-size="11" text-anchor="middle" font-family="Inter">phone, side-on, in line</text>
+        <path d="M210 140 L150 22 M210 140 L270 22" stroke="#5eead4" stroke-dasharray="4 4"/>
+      </svg>
+      <ul class="b">
+        <li><b>Place</b> side-on, square to the popping crease (square-leg position).</li>
+        <li><b>Calibrate:</b> tap the two crease end-points once → line locked in the image.</li>
+        <li><b>Record:</b> high-frame-rate rolling buffer (last ~5 s) — nothing stored unless asked.</li>
+        <li><b>Appeal:</b> one tap → auto-finds the decisive frame → slow-mo replay with line overlay.</li>
+        <li><b>Verdict:</b> OUT / NOT OUT / <i>UNSURE</i> + confidence; the human umpire confirms.</li>
+      </ul>
+    </div>
+    <!-- Setup C -->
+    <div class="card bt teal">
+      <span class="tag c-teal">Setup C · Whole area</span>
+      <h3 style="margin-top:8px">Multi-phone coverage → 3D tracking</h3>
+      <svg viewBox="0 0 420 150" width="100%" height="140" style="margin:4px 0 8px">
+        <ellipse cx="210" cy="78" rx="120" ry="52" fill="none" stroke="#273150" stroke-width="2" stroke-dasharray="6 6"/>
+        <circle cx="210" cy="66" r="9" fill="none" stroke="#e8ebf5" stroke-width="2"/>
+        <path d="M210 75 L210 100 M210 82 L196 92 M210 82 L224 92 M210 100 L200 120 M210 100 L220 120" stroke="#e8ebf5" stroke-width="2.2" stroke-linecap="round"/>
+        <g fill="#5eead4"><rect x="74" y="70" width="14" height="22" rx="2"/><rect x="332" y="70" width="14" height="22" rx="2"/><rect x="203" y="8" width="14" height="22" rx="2"/><rect x="203" y="124" width="14" height="22" rx="2"/></g>
+        <path d="M88 81 L196 81 M332 81 L224 81 M210 30 L210 56 M210 124 L210 121" stroke="#5eead4" stroke-dasharray="3 4"/>
+        <text x="60" y="112" fill="#9aa3bd" font-size="11" font-family="Inter">host</text>
+      </svg>
+      <ul class="b">
+        <li><b>Join:</b> 2–4 phones discover each other on local Wi-Fi; one becomes host.</li>
+        <li><b>Sync:</b> shared clock + one-time calibration with a printed board.</li>
+        <li><b>Track:</b> each phone runs pose locally and sends <b>only landmarks</b>, never video.</li>
+        <li><b>Fuse:</b> host triangulates joints → 3D skeleton; hidden joints filled from the best view.</li>
+        <li><b>Use:</b> full-room/court coverage, precise 3D form, team drills.</li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="card" style="margin-top:16px;display:flex;align-items:center;gap:14px;padding:14px 20px">
+    <div style="font-weight:800;font-size:14px;white-space:nowrap;color:var(--muted);letter-spacing:.08em;text-transform:uppercase">Daily loop</div>
+    <div class="pill" style="border-color:var(--violet)"><b>Move</b> — Coach / Play session</div><span class="arrow">→</span>
+    <div class="pill" style="border-color:var(--teal)"><b>Measure</b> — reps, form score, est. kcal</div><span class="arrow">→</span>
+    <div class="pill" style="border-color:var(--green)"><b>Fuel</b> — targets &amp; meals adjust</div><span class="arrow">→</span>
+    <div class="pill" style="border-color:var(--amber)"><b>Progress</b> — next session adapts to your baseline</div>
+  </div>
+  <div class="footer"><span>MotionIQ · Technical pitch deck</span><span>02 / 06</span></div>
+</section>
+
+<!-- ============ SLIDE 3: ARCHITECTURE ============ -->
+<section class="slide s3">
+  <div class="topbar"></div>
+  <div class="kicker">03 · System architecture</div>
+  <h2>Layered, on-device architecture</h2>
+  <p class="sub">Shared capture and perception; each experience is a thin module on one Motion Engine. Rules make decisions — an LLM only does wording.</p>
+
+  <div class="grid" style="grid-template-columns:1.45fr 1fr;gap:22px;margin-top:16px">
+    <div style="display:flex;flex-direction:column;gap:8px">
+      <!-- layers -->
+      <div class="card" style="display:grid;grid-template-columns:170px 1fr;gap:14px;padding:12px 16px;border-left:4px solid var(--dim)">
+        <div><div class="kicker" style="color:var(--muted)">L1 · Capture</div><p class="note">Android CameraX / Camera2</p></div>
+        <div><span class="pill">Live 30–60 fps preview stream</span><span class="pill">120–240 fps high-speed (Umpire)</span><span class="pill">Rolling ring buffer</span><span class="pill">IMU: tripod stability check</span><span class="pill">Mic: voice commands</span></div>
+      </div>
+      <div class="arrow" style="height:8px;font-size:14px">▼</div>
+      <div class="card" style="display:grid;grid-template-columns:170px 1fr;gap:14px;padding:12px 16px;border-left:4px solid var(--teal)">
+        <div><div class="kicker">L2 · Perception</div><p class="note">LiteRT (TFLite) on GPU / NPU delegates</p></div>
+        <div><span class="pill"><b>MediaPipe Pose Landmarker</b> — 33 body landmarks + visibility, up to 2 people</span><span class="pill"><b>YOLO-nano (INT8)</b> — ball, stumps, bails, bat</span><span class="pill"><b>Food image classifier</b> — Indian dishes</span></div>
+      </div>
+      <div class="arrow" style="height:8px;font-size:14px">▼</div>
+      <div class="card" style="display:grid;grid-template-columns:170px 1fr;gap:14px;padding:12px 16px;border-left:4px solid var(--violet)">
+        <div><div class="kicker c-violet">L3 · Motion Engine</div><p class="note">Kotlin + C++ (NDK)</p></div>
+        <div><span class="pill">One-Euro smoothing</span><span class="pill">Joint angles &amp; velocities</span><span class="pill">Rep-phase state machines</span><span class="pill">Event detection (jump, foot-plant, bail-break)</span><span class="pill">Confidence gating</span><span class="pill">Multi-view fusion (3D)</span><span class="pill">Per-user baseline</span></div>
+      </div>
+      <div class="arrow" style="height:8px;font-size:14px">▼</div>
+      <div class="grid" style="grid-template-columns:repeat(4,1fr);gap:8px">
+        <div class="card bt teal" style="padding:10px 12px"><div class="kicker">L4 · Coach</div><p class="note" style="margin-top:4px">Form rules · cue priority · verify-next-rep</p></div>
+        <div class="card bt violet" style="padding:10px 12px"><div class="kicker c-violet">L4 · Play</div><p class="note" style="margin-top:4px">Pose → game input · game loop · scoring</p></div>
+        <div class="card bt amber" style="padding:10px 12px"><div class="kicker c-amber">L4 · Umpire</div><p class="note" style="margin-top:4px">Crease geometry · decisive frame · verdict</p></div>
+        <div class="card bt green" style="padding:10px 12px"><div class="kicker c-green">L4 · Fuel</div><p class="note" style="margin-top:4px">BMR/TDEE · macros · meal suggestions</p></div>
+      </div>
+      <div class="arrow" style="height:8px;font-size:14px">▼</div>
+      <div class="card" style="display:grid;grid-template-columns:170px 1fr;gap:14px;padding:12px 16px;border-left:4px solid var(--amber)">
+        <div><div class="kicker c-amber">L5 · Output</div><p class="note">Integration surface</p></div>
+        <div><span class="pill">TV: Android <b>Presentation API</b> (HDMI / cast)</span><span class="pill">Android TTS — EN / HI / KN voice cues</span><span class="pill">Room (SQLite) local history</span><span class="pill">Wi-Fi Direct / WebRTC data channel</span><span class="pill">Shareable replay clips</span></div>
+      </div>
+    </div>
+
+    <div style="display:flex;flex-direction:column;gap:12px">
+      <div class="card">
+        <h4>Tech stack</h4>
+        <table>
+          <tr><td style="width:38%"><b>App</b></td><td>Kotlin, Jetpack Compose, CameraX</td></tr>
+          <tr><td><b>Vision</b></td><td>MediaPipe Tasks, LiteRT, OpenCV (Android)</td></tr>
+          <tr><td><b>Games</b></td><td>Compose Canvas / OpenGL ES 2D renderer</td></tr>
+          <tr><td><b>Custom models</b></td><td>YOLO-nano → TFLite INT8</td></tr>
+          <tr><td><b>Storage</b></td><td>Room DB, on-device only</td></tr>
+          <tr><td><b>Language</b></td><td>Template cues + optional LLM</td></tr>
+        </table>
+      </div>
+      <div class="card">
+        <h4>Real-time budget (targets)</h4>
+        <table>
+          <tr><td>Frame capture</td><td style="text-align:right">≈ 17–33 ms</td></tr>
+          <tr><td>Pose inference (GPU/NPU)</td><td style="text-align:right">target &lt; 25 ms</td></tr>
+          <tr><td>Motion Engine + rules</td><td style="text-align:right">&lt; 5 ms</td></tr>
+          <tr><td>Render + display (HDMI; cast fallback)</td><td style="text-align:right">device-measured</td></tr>
+          <tr><td><b>Motion → feedback</b></td><td style="text-align:right"><b>target &lt; 100 ms</b></td></tr>
+        </table>
+              </div>
+      <div class="card">
+        <h4>Design principles</h4>
+        <ul class="b">
+          <li><b>On-device first:</b> video never uploaded; works offline.</li>
+          <li><b>Rules decide, LLM only words:</b> no invented biomechanics.</li>
+          <li><b>Say “unable to assess”</b> when visibility/confidence is low.</li>
+          <li><b>One engine, many modules:</b> new sport = new rule pack.</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+  <div class="footer"><span>MotionIQ · Technical pitch deck</span><span>03 / 06</span></div>
+</section>
+
+<!-- ============ SLIDE 4: COACH + PLAY ============ -->
+<section class="slide">
+  <div class="topbar"></div>
+  <div class="kicker">04 · Core algorithms (1/2)</div>
+  <h2>Coach and Play: from landmarks to feedback and game input</h2>
+
+  <div class="grid" style="grid-template-columns:1fr 1fr;gap:22px;margin-top:14px">
+    <div class="card bt teal">
+      <span class="tag c-teal">Coach · closed-loop form correction</span>
+      <div class="grid" style="grid-template-columns:1fr 1fr;gap:14px;margin-top:12px">
+        <div>
+          <h3>1 · Measure</h3>
+          <p>Smoothed landmarks → joint angle at B:<br><code>θ = arccos( (BA·BC) / (|BA||BC|) )</code></p>
+          <p style="margin-top:6px">Trunk angle vs vertical, hip/knee heights, velocities and tempo per rep.</p>
+          <h3 style="margin-top:12px">2 · Segment reps</h3>
+          <p>State machine with hysteresis:<br><code>TOP → DOWN → BOTTOM → UP → TOP</code></p>
+          <p style="margin-top:6px">Thresholds start generic, then calibrate to the user's first reps (their own range of motion).</p>
+        </div>
+        <div>
+          <h3>3 · Evaluate &amp; cue</h3>
+          <p>All rule violations are ranked; <b>only the top one</b> is spoken, to avoid overload.</p>
+          <h3 style="margin-top:12px">4 · Verify</h3>
+          <p>The same metric is re-measured on the next rep → <b class="c-teal">“Better ✓”</b> or “Try again”, logged as a correction success.</p>
+          <h3 style="margin-top:12px">Confidence gate</h3>
+          <p>Low landmark visibility or body partly out of frame → “Step back / turn side-on” instead of a guess.</p>
+        </div>
+      </div>
+      <table style="margin-top:12px">
+        <tr><th>Exercise</th><th>Signal</th><th>Rule (from landmarks)</th><th>View</th></tr>
+        <tr><td><b>Squat</b></td><td>Depth</td><td>hip height relative to knee at BOTTOM</td><td>side</td></tr>
+        <tr><td></td><td>Knees caving</td><td>knee x drifts inside ankle line, normalised by hip width</td><td>front</td></tr>
+        <tr><td></td><td>Torso lean</td><td>trunk angle above user baseline + margin</td><td>side</td></tr>
+        <tr><td><b>Push-up</b></td><td>Hip sag / pike</td><td>shoulder–hip–ankle angle away from straight</td><td>side</td></tr>
+        <tr><td></td><td>Partial rep</td><td>elbow angle at BOTTOM above depth threshold</td><td>side</td></tr>
+        <tr><td><b>Any</b></td><td>Tempo</td><td>DOWN phase duration below user's target</td><td>any</td></tr>
+      </table>
+    </div>
+
+    <div class="card bt violet">
+      <span class="tag c-violet">Play · your body is the controller</span>
+      <table style="margin-top:12px">
+        <tr><th>Movement</th><th>Detection from landmarks</th><th>Game action</th></tr>
+        <tr><td><b>Run in place</b></td><td>alternating knee-lift cadence (steps/min)</td><td>forward speed</td></tr>
+        <tr><td><b>Lean left / right</b></td><td>shoulder mid-point x offset from calibrated centre</td><td>switch lane / steer</td></tr>
+        <tr><td><b>Jump</b></td><td>hip y-velocity spike above baseline</td><td>jump obstacle</td></tr>
+        <tr><td><b>Squat / duck</b></td><td>hip drop + knee angle below threshold</td><td>slide under</td></tr>
+        <tr><td><b>Punch / reach</b></td><td>wrist velocity &amp; arm extension toward a target</td><td>hit target</td></tr>
+      </table>
+      <p class="note" style="margin-top:6px">Inputs are debounced over 2–3 frames; a 5-second calibration pose sets each player's centre and height.</p>
+
+      <div class="grid" style="grid-template-columns:1fr 1fr 1fr;gap:10px;margin-top:12px">
+        <div class="card" style="background:var(--panel2);padding:12px"><h3 class="c-violet" style="font-size:15px">Lane Rush</h3><p class="note">Cardio runner: run to move, lean to switch lanes, jump and duck obstacles.</p></div>
+        <div class="card" style="background:var(--panel2);padding:12px"><h3 class="c-violet" style="font-size:15px">Target Strike</h3><p class="note">Punch and reach for targets appearing around your body — upper-body HIIT.</p></div>
+        <div class="card" style="background:var(--panel2);padding:12px"><h3 class="c-violet" style="font-size:15px">Hold the Line</h3><p class="note">Plank and wall-sit challenges; form is checked while you hold.</p></div>
+      </div>
+      <p class="note" style="margin-top:6px">Original game concepts. Two-player mode tracks 2 people in the same frame.</p>
+
+      <div class="card" style="background:var(--panel2);margin-top:12px;padding:12px 14px">
+        <h3 style="font-size:15px">Calories → Fuel</h3>
+        <p><code>kcal ≈ MET × weight(kg) × hours</code>, with MET scaled by measured intensity (cadence, jumps/min). Shown as an <b>estimate</b> and passed to Fuel to adjust the day's targets.</p>
+      </div>
+    </div>
+  </div>
+  <div class="footer"><span>MotionIQ · Technical pitch deck</span><span>04 / 06</span></div>
+</section>
+
+<!-- ============ SLIDE 5: UMPIRE + FUEL + MULTI-PHONE ============ -->
+<section class="slide">
+  <div class="topbar"></div>
+  <div class="kicker">05 · Core algorithms (2/2)</div>
+  <h2>Umpire, Fuel and multi-phone fusion</h2>
+
+  <div class="grid" style="grid-template-columns:repeat(3,1fr);gap:18px;margin-top:14px">
+    <div class="card bt amber">
+      <span class="tag c-amber">Umpire · no-ball &amp; run-out</span>
+      <h3 style="margin-top:10px">Geometry</h3>
+      <p>Camera side-on and in line with the popping crease, so the crease is a near-straight line in the image. Two calibration taps define it; foot/bat positions are tested by which side of the line they fall.</p>
+      <h3 style="margin-top:10px">Front-foot no-ball</h3>
+      <ul class="b">
+        <li>Track bowler's heel/foot landmarks in high-fps frames.</li>
+        <li><b>Landing frame</b> = foot's downward velocity drops to ~0.</li>
+        <li>Legal if some part of the foot is behind the line at landing.</li>
+      </ul>
+      <h3 style="margin-top:10px">Run-out</h3>
+      <ul class="b">
+        <li><b>Bail-break frame t*</b> from stump-region frame-difference + detector.</li>
+        <li>At t*: is the bat tip or foot grounded behind the line?</li>
+      </ul>
+      <h3 style="margin-top:10px">Output</h3>
+      <p>Frame-by-frame replay with the line overlaid, verdict <b>OUT / NOT OUT / UNSURE</b> and confidence. The human umpire has the final say.</p>
+      <p class="note" style="margin-top:8px">LBW needs ball-trajectory prediction from several high-speed views — kept on the research roadmap, not claimed.</p>
+    </div>
+
+    <div class="card bt green">
+      <span class="tag c-green">Fuel · activity-aware nutrition</span>
+      <h3 style="margin-top:10px">Inputs</h3>
+      <p>Age, sex, height, weight, activity level, goal (lose fat / maintain / build muscle), veg or non-veg, region.</p>
+      <h3 style="margin-top:10px">Targets</h3>
+      <p>BMR (Mifflin–St Jeor):<br><code>10·W + 6.25·H − 5·A + 5</code> (men)<br><code>10·W + 6.25·H − 5·A − 161</code> (women)</p>
+      <p style="margin-top:6px"><code>Daily kcal = BMR × activity factor + in-app tracked kcal ± goal</code></p>
+      <p style="margin-top:6px">Protein scaled by body weight and goal (higher for active users); carbs/fat split by goal.</p>
+      <h3 style="margin-top:10px">Meals</h3>
+      <ul class="b">
+        <li>Suggestions built from Indian food composition data (dal, roti, rice, paneer, eggs, sprouts…).</li>
+        <li><b>Snap-a-meal:</b> on-device classifier logs the dish and estimates portion.</li>
+      </ul>
+      <p class="note" style="margin-top:8px">BMI is shown for context only (it misreads muscular athletes). Guidance is general wellness advice, not medical or clinical diet advice.</p>
+    </div>
+
+    <div class="card bt teal">
+      <span class="tag c-teal">Multi-phone · whole-area tracking</span>
+      <h3 style="margin-top:10px">Link</h3>
+      <p>Android NSD discovery; Wi-Fi Direct or WebRTC data channel; one host, up to 3 clients.</p>
+      <h3 style="margin-top:10px">Clock sync</h3>
+      <p>NTP-style round-trip exchange estimates each phone's clock offset; every frame is stamped in shared time and matched across phones.</p>
+      <h3 style="margin-top:10px">Calibration</h3>
+      <p>A printed ChArUco board seen by all phones gives each camera's position and lens parameters (OpenCV).</p>
+      <h3 style="margin-top:10px">Fusion</h3>
+      <ul class="b">
+        <li>Phones send <b>landmarks only</b> (a few KB/s, no video).</li>
+        <li>Host triangulates matching joints into a 3D skeleton.</li>
+        <li>Occluded joint → taken from the view with highest visibility.</li>
+      </ul>
+      <h3 style="margin-top:10px">Unlocks</h3>
+      <p>True 3D form metrics, room/court-wide coverage, multi-player tracking, and the base for future ball tracking.</p>
+    </div>
+  </div>
+  <div class="footer"><span>MotionIQ · Technical pitch deck</span><span>05 / 06</span></div>
+</section>
+
+<!-- ============ SLIDE 6: BUILD PLAN, ROADMAP, IMPACT ============ -->
+<section class="slide">
+  <div class="topbar"></div>
+  <div class="kicker">06 · Execution</div>
+  <h2>30-hour build plan, demo, roadmap and impact</h2>
+
+  <div class="grid" style="grid-template-columns:1.1fr 1fr;gap:22px;margin-top:14px">
+    <div style="display:flex;flex-direction:column;gap:14px">
+      <div class="card">
+        <h4>Finale build — 30 hours</h4>
+        <table>
+          <tr><td style="width:90px"><b class="c-teal">0–4 h</b></td><td>App shell, CameraX + Pose Landmarker on GPU, skeleton overlay, TV output via Presentation API</td></tr>
+          <tr><td><b class="c-teal">4–12 h</b></td><td>Motion Engine: smoothing, angles, rep state machine; squat + push-up rules; voice cue + verify loop</td></tr>
+          <tr><td><b class="c-violet">12–20 h</b></td><td><b>Lane Rush</b> on TV: pose → input mapping, game loop, scoring, calorie estimate</td></tr>
+          <tr><td><b class="c-amber">20–26 h</b></td><td>Umpire: crease calibration, high-fps buffer, front-foot landing detection, slow-mo replay</td></tr>
+          <tr><td><b class="c-green">26–30 h</b></td><td>Fuel screen, session report, testing on several people, demo rehearsal</td></tr>
+        </table>
+        <p class="note" style="margin-top:6px">Stretch goal: two-phone front + side view for squat analysis.</p>
+      </div>
+      <div class="card">
+        <h4>Live demo for the judges</h4>
+        <div class="grid" style="grid-template-columns:repeat(4,1fr);gap:8px">
+          <div><b class="c-teal">1.</b> <p style="display:inline">Bad squat → one cue → next rep verified “Better ✓”</p></div>
+          <div><b class="c-violet">2.</b> <p style="display:inline">Judge plays Lane Rush on the TV — no controller</p></div>
+          <div><b class="c-green">3.</b> <p style="display:inline">Calories burned update the day's Fuel targets</p></div>
+          <div><b class="c-amber">4.</b> <p style="display:inline">Front-foot no-ball replay with line + verdict</p></div>
+        </div>
+      </div>
+      <div class="card">
+        <h4>How we'll measure success</h4>
+        <ul class="b">
+          <li>Rep-count accuracy vs manual count across 10+ different people (target ≥ 95%).</li>
+          <li>Real-time pose at ≥ 30 fps on-device; motion-to-feedback under 100 ms.</li>
+          <li>Correction rate: % of cues followed by a measurably better next rep.</li>
+          <li>No-ball calls cross-checked against manual frame-by-frame review.</li>
+        </ul>
+      </div>
+    </div>
+
+    <div style="display:flex;flex-direction:column;gap:14px">
+      <div class="card">
+        <h4>Roadmap</h4>
+        <table>
+          <tr><td style="width:110px"><b class="c-teal">Hackathon</b></td><td>Coach (squat, push-up) · Lane Rush · no-ball assist · Fuel targets</td></tr>
+          <tr><td><b class="c-violet">Next</b></td><td>More exercises &amp; games, two-player TV, snap-a-meal, Hindi/Kannada/Tamil voice, streaks</td></tr>
+          <tr><td><b class="c-pink">Research</b></td><td>Calibrated multi-phone 3D, ball tracking, LBW trajectory with several high-speed views</td></tr>
+          <tr><td><b class="c-amber">Expansion</b></td><td>Academy/coach dashboards, badminton line calls, supervised rehab with clinicians</td></tr>
+        </table>
+      </div>
+      <div class="card">
+        <h4>Impact &amp; business model</h4>
+        <ul class="b">
+          <li><b>Impact:</b> personal coaching, active play and fair cricket calls for anyone with a phone — no gym, console or camera rig.</li>
+          <li><b>Consumers:</b> free core; premium plans, game packs and detailed analytics.</li>
+          <li><b>B2B:</b> sports academies, school PE, local leagues (umpire assist per match), gyms.</li>
+        </ul>
+      </div>
+      <div class="card">
+        <h4>Responsible by design</h4>
+        <ul class="b">
+          <li>No medical diagnosis or injury prediction; nutrition is general guidance.</li>
+          <li>Umpire mode assists a human decision; it isn't an official system.</li>
+          <li>Calories and portions are labelled as estimates.</li>
+          <li>Tested across body types, clothing, lighting and camera positions.</li>
+        </ul>
+      </div>
+      <div class="card" style="background:linear-gradient(90deg,rgba(167,139,250,.18),rgba(94,234,212,.12));text-align:center;padding:14px">
+        <p style="font-size:18px;font-weight:700;color:#fff">One phone. Your coach, your console, your umpire.</p>
+      </div>
+    </div>
+  </div>
+  <div class="footer"><span>MotionIQ · Technical pitch deck</span><span>06 / 06</span></div>
+</section>
+
+</body>
+</html>

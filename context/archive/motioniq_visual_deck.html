@@ -1,0 +1,328 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><title>MotionIQ — Pitch</title>
+<style>
+@page{size:1600px 900px;margin:0}
+:root{--bg:#0a0e19;--panel:#131a2c;--line:#273150;--text:#eef1f8;--muted:#9aa3bd;--dim:#68718f;--v:#a78bfa;--t:#5eead4;--a:#fbbf24;--g:#86efac;--r:#fb7185}
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:var(--bg);font-family:Inter,"Noto Sans",sans-serif;color:var(--text);-webkit-print-color-adjust:exact;print-color-adjust:exact}
+.s{width:1600px;height:900px;position:relative;overflow:hidden;padding:64px 80px;break-after:page;
+  background:radial-gradient(900px 500px at 100% 0%,rgba(167,139,250,.13),transparent 60%),radial-gradient(700px 400px at 0% 100%,rgba(94,234,212,.07),transparent 60%),var(--bg)}
+.s:last-child{break-after:auto}
+.bar{position:absolute;top:0;left:0;right:0;height:6px;background:linear-gradient(90deg,var(--v),var(--t),var(--a),var(--g))}
+.k{font-size:16px;letter-spacing:.18em;text-transform:uppercase;color:var(--t);font-weight:700}
+h1{font-size:120px;font-weight:800;letter-spacing:-.03em;line-height:1}
+h2{font-size:56px;font-weight:800;letter-spacing:-.02em;line-height:1.08;margin-top:10px}
+.lead{font-size:24px;color:var(--muted);line-height:1.4;margin-top:14px}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:22px;padding:28px}
+.big{font-size:88px;font-weight:800;letter-spacing:-.03em;line-height:1}
+.lbl{font-size:21px;color:#cfd5e6;line-height:1.35;margin-top:10px}
+.src{position:absolute;left:80px;right:80px;bottom:26px;font-size:13px;color:var(--dim);line-height:1.4}
+.pg{position:absolute;right:80px;top:30px;font-size:14px;color:var(--dim);letter-spacing:.1em}
+.v{color:var(--v)}.t{color:var(--t)}.a{color:var(--a)}.g{color:var(--g)}.r{color:var(--r)}
+.row{display:flex;gap:24px}
+.ic{width:64px;height:64px}
+.mode h3{font-size:30px;font-weight:800;margin-top:16px}
+.mode p{font-size:20px;color:var(--muted);margin-top:8px;line-height:1.35}
+.chip{display:inline-block;font-size:18px;padding:9px 16px;border-radius:12px;background:#1c2440;border:1px solid var(--line);margin:0 10px 10px 0}
+table.cmp{width:100%;border-collapse:collapse}
+.cmp td,.cmp th{font-size:21px;padding:16px 14px;border-bottom:1px solid var(--line);text-align:center}
+.cmp th{font-size:15px;letter-spacing:.1em;text-transform:uppercase;color:var(--dim);font-weight:700}
+.cmp td:first-child,.cmp th:first-child{text-align:left;color:#cfd5e6}
+.cmp tr.us td{background:rgba(167,139,250,.12);font-weight:800;color:#fff}
+.y{color:var(--g);font-weight:800}.n{color:#4a5373}
+</style></head><body>
+
+<!-- 1 COVER -->
+<section class="s">
+  <div class="bar"></div>
+  <div style="display:grid;grid-template-columns:1.1fr 1fr;height:100%;align-items:center;gap:40px">
+    <div>
+      <div class="k">iQOO Builders Cup 2026</div>
+      <h1 style="margin-top:26px">Motion<span class="v">IQ</span></h1>
+      <div style="font-size:44px;font-weight:800;line-height:1.2;margin-top:30px">One phone.<br>Your <span class="t">coach</span>, <span class="v">console</span><br>&amp; <span class="a">umpire</span>.</div>
+      <div class="lead" style="margin-top:26px">On-device vision AI that sees how you move — and helps you move better.</div>
+    </div>
+    <svg viewBox="0 0 600 600" width="600" height="600">
+      <defs><linearGradient id="gl" x1="0" x2="1"><stop offset="0" stop-color="#a78bfa"/><stop offset="1" stop-color="#5eead4"/></linearGradient></defs>
+      <circle cx="300" cy="300" r="250" fill="none" stroke="#273150" stroke-width="2" stroke-dasharray="6 10"/>
+      <rect x="215" y="140" width="170" height="320" rx="30" fill="#131a2c" stroke="url(#gl)" stroke-width="5"/>
+      <circle cx="300" cy="170" r="7" fill="#5eead4"/>
+      <!-- skeleton -->
+      <g stroke="#5eead4" stroke-width="6" stroke-linecap="round" fill="none">
+        <circle cx="300" cy="230" r="18" stroke="#eef1f8"/>
+        <path d="M300 250 L300 320 M300 265 L262 300 M300 265 L338 300 M300 320 L272 360 L282 410 M300 320 L328 360 L318 410" stroke="#eef1f8"/>
+      </g>
+      <g fill="#a78bfa"><circle cx="262" cy="300" r="7"/><circle cx="338" cy="300" r="7"/><circle cx="272" cy="360" r="7"/><circle cx="328" cy="360" r="7"/><circle cx="300" cy="320" r="7"/></g>
+      <text x="300" y="440" fill="#86efac" font-size="20" font-weight="700" text-anchor="middle" font-family="Inter">✓ Good form</text>
+      <!-- orbit chips -->
+      <g font-family="Inter" font-weight="800" font-size="22" text-anchor="middle">
+        <rect x="40" y="105" width="150" height="54" rx="27" fill="#0f2b2a" stroke="#5eead4"/><text x="115" y="140" fill="#5eead4">COACH</text>
+        <rect x="410" y="105" width="150" height="54" rx="27" fill="#211a3d" stroke="#a78bfa"/><text x="485" y="140" fill="#a78bfa">PLAY</text>
+        <rect x="40" y="440" width="150" height="54" rx="27" fill="#2e2610" stroke="#fbbf24"/><text x="115" y="475" fill="#fbbf24">UMPIRE</text>
+        <rect x="410" y="440" width="150" height="54" rx="27" fill="#13291b" stroke="#86efac"/><text x="485" y="475" fill="#86efac">FUEL</text>
+      </g>
+    </svg>
+  </div>
+</section>
+
+<!-- 2 PROBLEM IN NUMBERS -->
+<section class="s">
+  <div class="bar"></div><div class="pg">02</div>
+  <div class="k">The problem, in numbers</div>
+  <h2>India is getting less active, fast</h2>
+  <div style="display:grid;grid-template-columns:1.25fr 1fr;gap:36px;margin-top:40px">
+    <div class="card">
+      <div style="font-size:22px;font-weight:700">Adults not meeting WHO activity levels</div>
+      <svg viewBox="0 0 700 400" width="100%" height="420" style="margin-top:10px">
+        <g font-family="Inter">
+          <line x1="40" y1="350" x2="680" y2="350" stroke="#273150" stroke-width="2"/>
+          <!-- 2000: 22.3 -->
+          <rect x="80" y="252" width="140" height="98" rx="10" fill="#3b4566"/>
+          <text x="150" y="235" fill="#eef1f8" font-size="40" font-weight="800" text-anchor="middle">22%</text>
+          <text x="150" y="385" fill="#9aa3bd" font-size="22" text-anchor="middle">2000</text>
+          <!-- 2022: 49.4 -->
+          <rect x="280" y="133" width="140" height="217" rx="10" fill="#fb7185"/>
+          <text x="350" y="116" fill="#fb7185" font-size="48" font-weight="800" text-anchor="middle">49%</text>
+          <text x="350" y="385" fill="#eef1f8" font-size="22" font-weight="700" text-anchor="middle">2022</text>
+          <!-- 2030 proj: 59.9 -->
+          <rect x="480" y="86" width="140" height="264" rx="10" fill="none" stroke="#fb7185" stroke-width="3" stroke-dasharray="8 6"/>
+          <text x="550" y="69" fill="#eef1f8" font-size="40" font-weight="800" text-anchor="middle">60%</text>
+          <text x="550" y="385" fill="#9aa3bd" font-size="22" text-anchor="middle">2030 (projected)</text>
+        </g>
+      </svg>
+    </div>
+    <div style="display:flex;flex-direction:column;gap:24px">
+      <div class="card"><div class="big r">2.2×</div><div class="lbl">rise in inactivity since 2000 — India ranks <b>12th of 195</b> countries</div></div>
+      <div class="card"><div class="big a">57%</div><div class="lbl">of Indian women are insufficiently active <span style="color:var(--dim)">(men: 42%)</span></div></div>
+      <div class="card"><div class="big v">~1 in 4</div><div class="lbl">adults overweight or obese — women 24%, men 22.9%, and rising</div></div>
+    </div>
+  </div>
+  <div class="src">Sources: Strain et al., <i>Lancet Global Health</i> 2024 (pooled 507 surveys, 5.7M people), as reported by Deccan Herald / ThePrint · NFHS-5 (2019–21), as reported by Down To Earth.</div>
+</section>
+
+<!-- 3 OPPORTUNITY -->
+<section class="s">
+  <div class="bar"></div><div class="pg">03</div>
+  <div class="k">The opportunity</div>
+  <h2>The hardware is already in every pocket</h2>
+  <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:28px;margin-top:48px">
+    <div class="card" style="border-top:5px solid var(--t)"><div class="big t">620M+</div><div class="lbl">Indians own a smartphone — each one a potential coach, console and camera</div></div>
+    <div class="card" style="border-top:5px solid var(--v)"><div class="big v">152M</div><div class="lbl">new smartphones shipped in India in 2025 alone</div></div>
+    <div class="card" style="border-top:5px solid var(--g)"><div class="big g">18.7%</div><div class="lbl">yearly growth of India's fitness-app market</div></div>
+  </div>
+  <div class="card" style="margin-top:28px">
+    <div style="display:flex;justify-content:space-between;align-items:baseline"><div style="font-size:22px;font-weight:700">India fitness-app market (USD)</div><div style="font-size:18px;color:var(--dim)">IMARC estimate</div></div>
+    <svg viewBox="0 0 1400 170" width="100%" height="180" style="margin-top:10px">
+      <g font-family="Inter">
+        <rect x="0" y="40" width="250" height="70" rx="12" fill="#86efac"/>
+        <text x="20" y="86" fill="#0a0e19" font-size="30" font-weight="800">$0.52B</text>
+        <text x="0" y="150" fill="#9aa3bd" font-size="22">2025</text>
+        <rect x="0" y="40" width="1400" height="70" rx="12" fill="none" stroke="#86efac" stroke-width="3" stroke-dasharray="10 8"/>
+        <text x="1380" y="86" fill="#86efac" font-size="34" font-weight="800" text-anchor="end">$2.9B</text>
+        <text x="1400" y="150" fill="#9aa3bd" font-size="22" text-anchor="end">2034 (projected) · 5.6×</text>
+      </g>
+    </svg>
+  </div>
+  <div class="src">Sources: smartphone owners — Nielsen-linked report via afaqs (2025) · shipments — IDC, Feb 2026 · fitness-app market — IMARC Group, India Fitness App Market 2026–2034 (other firms estimate $0.5–0.7B for 2025).</div>
+</section>
+
+<!-- 4 SOLUTION -->
+<section class="s">
+  <div class="bar"></div><div class="pg">04</div>
+  <div class="k">The solution</div>
+  <h2>One phone. Four experiences.</h2>
+  <div style="display:grid;grid-template-columns:repeat(4,1fr);gap:24px;margin-top:48px">
+    <div class="card mode" style="border-top:5px solid var(--t)">
+      <svg class="ic" viewBox="0 0 64 64"><circle cx="32" cy="12" r="7" fill="none" stroke="#5eead4" stroke-width="4"/><path d="M32 20v18M32 26l-12 8M32 26l12 8M32 38l-10 18M32 38l10 18" stroke="#5eead4" stroke-width="4" stroke-linecap="round" fill="none"/></svg>
+      <h3 class="t">Coach</h3><p>Spots your form mistake, says one fix, checks your next rep.</p>
+    </div>
+    <div class="card mode" style="border-top:5px solid var(--v)">
+      <svg class="ic" viewBox="0 0 64 64"><rect x="6" y="12" width="52" height="34" rx="5" fill="none" stroke="#a78bfa" stroke-width="4"/><path d="M22 54h20M32 46v8" stroke="#a78bfa" stroke-width="4" stroke-linecap="round"/><path d="M27 22l12 7-12 7z" fill="#a78bfa"/></svg>
+      <h3 class="v">Play</h3><p>Phone on the TV. Your body is the controller. Cardio as a game.</p>
+    </div>
+    <div class="card mode" style="border-top:5px solid var(--a)">
+      <svg class="ic" viewBox="0 0 64 64"><path d="M20 14v40M32 14v40M44 14v40" stroke="#fbbf24" stroke-width="4" stroke-linecap="round"/><path d="M18 12h12M34 12h12" stroke="#fbbf24" stroke-width="4" stroke-linecap="round"/></svg>
+      <h3 class="a">Umpire</h3><p>Cricket no-balls &amp; run-outs. Basketball shots &amp; fouls. Slow-mo replay.</p>
+    </div>
+    <div class="card mode" style="border-top:5px solid var(--g)">
+      <svg class="ic" viewBox="0 0 64 64"><circle cx="32" cy="34" r="22" fill="none" stroke="#86efac" stroke-width="4"/><circle cx="32" cy="34" r="12" fill="none" stroke="#86efac" stroke-width="3"/><path d="M8 6v14M4 6v8M12 6v8" stroke="#86efac" stroke-width="3" stroke-linecap="round"/></svg>
+      <h3 class="g">Fuel</h3><p>Calories you burned today set what you should eat today.</p>
+    </div>
+  </div>
+  <div class="card" style="margin-top:32px;text-align:center;font-size:26px;background:linear-gradient(90deg,rgba(167,139,250,.18),rgba(94,234,212,.12))">
+    All four run on <b>one Motion Engine</b> — <b class="t">100% on-device</b>, works offline, video never leaves the phone.
+  </div>
+</section>
+
+<!-- 5 HOW IT WORKS -->
+<section class="s">
+  <div class="bar"></div><div class="pg">05</div>
+  <div class="k">How it works</div>
+  <h2>Put the phone down. Start moving.</h2>
+  <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:28px;margin-top:44px">
+    <div class="card" style="text-align:center">
+      <svg viewBox="0 0 400 230" width="100%" height="230">
+        <rect x="20" y="50" width="220" height="140" rx="8" fill="#1c2440" stroke="#a78bfa" stroke-width="3"/>
+        <rect x="108" y="30" width="44" height="18" rx="4" fill="#5eead4"/>
+        <path d="M150 40L300 90M150 40L300 210" stroke="#5eead4" stroke-dasharray="5 6" stroke-width="2"/>
+        <circle cx="330" cy="80" r="16" fill="none" stroke="#eef1f8" stroke-width="4"/>
+        <path d="M330 96v55M330 112l-30 20M330 112l30-25M330 151l-22 50M330 151l22 50" stroke="#eef1f8" stroke-width="5" stroke-linecap="round" fill="none"/>
+        <text x="130" y="128" fill="#a78bfa" font-size="22" font-weight="800" text-anchor="middle" font-family="Inter">GAME ON TV</text>
+      </svg>
+      <div style="font-size:28px;font-weight:800;margin-top:14px" class="v">On the TV</div>
+      <div class="lbl" style="color:var(--muted)">Coach + Play</div>
+    </div>
+    <div class="card" style="text-align:center">
+      <svg viewBox="0 0 400 230" width="100%" height="230">
+        <rect x="30" y="20" width="340" height="180" rx="8" fill="#14261b" stroke="#2f4a37" stroke-width="2"/>
+        <line x1="200" y1="20" x2="200" y2="200" stroke="#fbbf24" stroke-width="5"/>
+        <path d="M120 85v50M132 85v50M144 85v50" stroke="#eef1f8" stroke-width="4"/>
+        <ellipse cx="225" cy="160" rx="18" ry="9" fill="#fb7185"/>
+        <text x="250" y="150" fill="#fb7185" font-size="22" font-weight="800" font-family="Inter">NO BALL</text>
+        <rect x="190" y="205" width="20" height="14" rx="2" fill="#5eead4"/>
+      </svg>
+      <div style="font-size:28px;font-weight:800;margin-top:14px" class="a">At the crease / hoop</div>
+      <div class="lbl" style="color:var(--muted)">Umpire</div>
+    </div>
+    <div class="card" style="text-align:center">
+      <svg viewBox="0 0 400 230" width="100%" height="230">
+        <ellipse cx="200" cy="120" rx="160" ry="85" fill="none" stroke="#273150" stroke-width="3" stroke-dasharray="8 8"/>
+        <circle cx="200" cy="95" r="14" fill="none" stroke="#eef1f8" stroke-width="4"/>
+        <path d="M200 109v40M200 120l-20 15M200 120l20 15M200 149l-14 30M200 149l14 30" stroke="#eef1f8" stroke-width="4" stroke-linecap="round" fill="none"/>
+        <g fill="#5eead4"><rect x="30" y="105" width="20" height="32" rx="3"/><rect x="350" y="105" width="20" height="32" rx="3"/><rect x="190" y="18" width="20" height="32" rx="3"/><rect x="190" y="195" width="20" height="32" rx="3"/></g>
+      </svg>
+      <div style="font-size:28px;font-weight:800;margin-top:14px" class="t">Many phones</div>
+      <div class="lbl" style="color:var(--muted)">Whole-area 3D tracking</div>
+    </div>
+  </div>
+  <div style="display:flex;justify-content:center;align-items:center;gap:22px;margin-top:40px;font-size:26px;font-weight:800">
+    <span class="v">Move</span><span style="color:var(--dim)">→</span><span class="t">Measure</span><span style="color:var(--dim)">→</span><span class="a">Coach</span><span style="color:var(--dim)">→</span><span class="g">Fuel</span><span style="color:var(--dim)">→</span><span>Improve ↻</span>
+  </div>
+</section>
+
+<!-- 6 SPORTS & GAMES -->
+<section class="s">
+  <div class="bar"></div><div class="pg">06</div>
+  <div class="k">Sports &amp; games</div>
+  <h2>Map the court. Track the ball. Make the call.</h2>
+  <div style="display:flex;align-items:center;gap:18px;margin-top:34px">
+    <div class="card" style="flex:1;padding:20px 24px"><div style="font-size:26px;font-weight:800" class="t">1 · Map</div><div class="lbl" style="margin-top:6px">Tap the crease or court lines once</div></div>
+    <div style="font-size:30px;color:var(--dim)">→</div>
+    <div class="card" style="flex:1;padding:20px 24px"><div style="font-size:26px;font-weight:800" class="v">2 · Track</div><div class="lbl" style="margin-top:6px">Ball + players · 2nd phone covers hidden spots</div></div>
+    <div style="font-size:30px;color:var(--dim)">→</div>
+    <div class="card" style="flex:1;padding:20px 24px"><div style="font-size:26px;font-weight:800" class="a">3 · Call</div><div class="lbl" style="margin-top:6px">Verdict + slow-mo replay</div></div>
+  </div>
+  <div style="display:grid;grid-template-columns:1fr 1fr 1.25fr;gap:24px;margin-top:26px">
+    <div class="card" style="border-top:5px solid var(--a)">
+      <div style="font-size:28px;font-weight:800">🏏 Cricket</div>
+      <div class="lbl" style="color:var(--muted);margin-top:4px">near the stumps, where the ball is close</div>
+      <div class="lbl" style="margin-top:14px">• Front-foot no-ball<br>• Run-out<br>• Stumping</div>
+    </div>
+    <div class="card" style="border-top:5px solid var(--r)">
+      <div style="font-size:28px;font-weight:800">🏀 Basketball</div>
+      <div class="lbl" style="color:var(--muted);margin-top:4px">big ball, stays in frame</div>
+      <div class="lbl" style="margin-top:14px">• Make / miss + shot chart<br>• Travelling<br>• Double dribble</div>
+    </div>
+    <div class="card" style="border-top:5px solid var(--v)">
+      <div style="font-size:28px;font-weight:800">🎮 Cardio games on TV</div>
+      <div class="lbl" style="color:var(--muted);margin-top:4px">when you can't play outside</div>
+      <div style="margin-top:14px"><span class="chip">🏃 Run &amp; jump</span><span class="chip">🥊 Shadow boxing</span><span class="chip">🏀 Imaginary hoop</span><span class="chip">🐦 Arm-flap flyer</span><span class="chip">✋ Hand-slice targets</span><span class="chip">🤼 Kabaddi raid</span><span class="chip">🏃‍♂️ Kho-kho chase</span></div>
+    </div>
+  </div>
+  <div style="margin-top:24px;font-size:20px;color:var(--muted);text-align:center"><b style="color:#fff">On the roadmap:</b> invisible net for badminton &amp; volleyball · shuttle / table-tennis tracking needs faster cameras than today's phones</div>
+</section>
+
+<!-- 6 TECH -->
+<section class="s">
+  <div class="bar"></div><div class="pg">07</div>
+  <div class="k">Technology</div>
+  <h2>How it's built</h2>
+  <svg viewBox="0 0 1440 330" width="1440" height="330" style="margin-top:40px">
+    <defs><marker id="ar" markerWidth="12" markerHeight="12" refX="10" refY="6" orient="auto"><path d="M0 0L12 6L0 12z" fill="#68718f"/></marker></defs>
+    <g font-family="Inter" text-anchor="middle">
+      <rect x="0" y="100" width="230" height="130" rx="18" fill="#131a2c" stroke="#68718f" stroke-width="2"/>
+      <text x="115" y="155" fill="#eef1f8" font-size="28" font-weight="800">Camera</text>
+      <text x="115" y="190" fill="#9aa3bd" font-size="19">30–240 fps</text>
+      <line x1="232" y1="165" x2="282" y2="165" stroke="#68718f" stroke-width="3" marker-end="url(#ar)"/>
+      <rect x="290" y="100" width="260" height="130" rx="18" fill="#0f2b2a" stroke="#5eead4" stroke-width="2"/>
+      <text x="420" y="155" fill="#5eead4" font-size="28" font-weight="800">Vision AI</text>
+      <text x="420" y="190" fill="#9aa3bd" font-size="19">33 body points + objects</text>
+      <line x1="552" y1="165" x2="602" y2="165" stroke="#68718f" stroke-width="3" marker-end="url(#ar)"/>
+      <rect x="610" y="100" width="270" height="130" rx="18" fill="#211a3d" stroke="#a78bfa" stroke-width="2"/>
+      <text x="745" y="155" fill="#a78bfa" font-size="28" font-weight="800">Motion Engine</text>
+      <text x="745" y="190" fill="#9aa3bd" font-size="19">angles · reps · events</text>
+      <line x1="882" y1="165" x2="932" y2="40" stroke="#68718f" stroke-width="3" marker-end="url(#ar)"/>
+      <line x1="882" y1="165" x2="932" y2="128" stroke="#68718f" stroke-width="3" marker-end="url(#ar)"/>
+      <line x1="882" y1="165" x2="932" y2="210" stroke="#68718f" stroke-width="3" marker-end="url(#ar)"/>
+      <line x1="882" y1="165" x2="932" y2="295" stroke="#68718f" stroke-width="3" marker-end="url(#ar)"/>
+      <rect x="940" y="10" width="200" height="60" rx="14" fill="#131a2c" stroke="#5eead4" stroke-width="2"/><text x="1040" y="49" fill="#5eead4" font-size="24" font-weight="800">Coach</text>
+      <rect x="940" y="95" width="200" height="60" rx="14" fill="#131a2c" stroke="#a78bfa" stroke-width="2"/><text x="1040" y="134" fill="#a78bfa" font-size="24" font-weight="800">Play</text>
+      <rect x="940" y="180" width="200" height="60" rx="14" fill="#131a2c" stroke="#fbbf24" stroke-width="2"/><text x="1040" y="219" fill="#fbbf24" font-size="24" font-weight="800">Umpire</text>
+      <rect x="940" y="265" width="200" height="60" rx="14" fill="#131a2c" stroke="#86efac" stroke-width="2"/><text x="1040" y="304" fill="#86efac" font-size="24" font-weight="800">Fuel</text>
+      <line x1="1142" y1="165" x2="1192" y2="165" stroke="#68718f" stroke-width="3" marker-end="url(#ar)"/>
+      <rect x="1200" y="100" width="240" height="130" rx="18" fill="#131a2c" stroke="#eef1f8" stroke-width="2"/>
+      <text x="1320" y="155" fill="#eef1f8" font-size="28" font-weight="800">TV + Voice</text>
+      <text x="1320" y="190" fill="#9aa3bd" font-size="19">HDMI / cast · EN/HI/KN</text>
+    </g>
+  </svg>
+  <div style="display:grid;grid-template-columns:1.3fr 1fr;gap:28px;margin-top:34px">
+    <div>
+      <span class="chip">Kotlin + CameraX 1.5 (120/240 fps)</span><span class="chip">MediaPipe Pose Landmarker</span><span class="chip">YOLO nano → LiteRT INT8</span><span class="chip">ByteTrack ball tracking</span><span class="chip">OpenCV court mapping</span><span class="chip">Android TV app / HDMI → TV</span><span class="chip">Wi-Fi Direct multi-phone sync</span>
+    </div>
+    <div class="card" style="display:flex;justify-content:space-around;text-align:center;padding:22px">
+      <div><div style="font-size:44px;font-weight:800" class="t">&lt;100ms</div><div style="color:var(--muted);font-size:17px">motion → feedback</div></div>
+      <div><div style="font-size:44px;font-weight:800" class="v">30+ fps</div><div style="color:var(--muted);font-size:17px">live tracking</div></div>
+      <div><div style="font-size:44px;font-weight:800" class="g">0 MB</div><div style="color:var(--muted);font-size:17px">video uploaded</div></div>
+    </div>
+  </div>
+  <div class="src">Performance figures are build targets, to be measured on device.</div>
+</section>
+
+<!-- 7 WHY WE WIN -->
+<section class="s">
+  <div class="bar"></div><div class="pg">08</div>
+  <div class="k">Why MotionIQ</div>
+  <h2>Everything others split up — in one phone</h2>
+  <div class="card" style="margin-top:40px;padding:12px 28px">
+    <table class="cmp">
+      <tr><th></th><th>Fixes form</th><th>Motion games</th><th>Sports calls</th><th>Activity-based diet</th><th>No extra hardware</th></tr>
+      <tr><td>Rep-counter fitness apps</td><td class="n">—</td><td class="n">—</td><td class="n">—</td><td class="n">—</td><td class="y">✓</td></tr>
+      <tr><td>Motion-sensing game consoles</td><td class="n">—</td><td class="y">✓</td><td class="n">—</td><td class="n">—</td><td class="n">—</td></tr>
+      <tr><td>Pro ball-tracking systems</td><td class="n">—</td><td class="n">—</td><td class="y">✓</td><td class="n">—</td><td class="n">—</td></tr>
+      <tr><td>Diet / calorie apps</td><td class="n">—</td><td class="n">—</td><td class="n">—</td><td style="color:#9aa3bd;font-size:17px">needs a wearable</td><td class="y">✓</td></tr>
+      <tr class="us"><td style="color:#fff">MotionIQ</td><td class="y">✓</td><td class="y">✓</td><td class="y">✓</td><td class="y">✓</td><td class="y">✓</td></tr>
+    </table>
+  </div>
+  <div class="row" style="margin-top:30px;font-size:22px;color:var(--muted);justify-content:center;gap:48px">
+    <span><b class="t">Closes the loop</b> — checks the fix worked</span><span><b class="v">Private</b> — runs offline</span><span><b class="a">Honest</b> — says “unsure” when it can't see</span>
+  </div>
+</section>
+
+<!-- 8 BUILD + DEMO -->
+<section class="s">
+  <div class="bar"></div><div class="pg">09</div>
+  <div class="k">The 30-hour build</div>
+  <h2>What we'll show you live</h2>
+  <svg viewBox="0 0 1440 120" width="1440" height="120" style="margin-top:40px">
+    <g font-family="Inter" font-weight="800">
+      <rect x="0" y="20" width="190" height="56" rx="10" fill="#5eead4"/><text x="95" y="56" fill="#0a0e19" font-size="20" text-anchor="middle">Camera + AI</text>
+      <rect x="196" y="20" width="380" height="56" rx="10" fill="#2dd4bf"/><text x="386" y="56" fill="#0a0e19" font-size="20" text-anchor="middle">Coach: squat + push-up</text>
+      <rect x="582" y="20" width="380" height="56" rx="10" fill="#a78bfa"/><text x="772" y="56" fill="#0a0e19" font-size="20" text-anchor="middle">TV game: Lane Rush</text>
+      <rect x="968" y="20" width="285" height="56" rx="10" fill="#fbbf24"/><text x="1110" y="56" fill="#0a0e19" font-size="20" text-anchor="middle">Cricket + hoop</text>
+      <rect x="1259" y="20" width="181" height="56" rx="10" fill="#86efac"/><text x="1349" y="56" fill="#0a0e19" font-size="20" text-anchor="middle">Fuel + polish</text>
+      <g fill="#68718f" font-size="17" font-weight="600"><text x="0" y="106">0h</text><text x="190" y="106">4h</text><text x="576" y="106">12h</text><text x="962" y="106">20h</text><text x="1253" y="106">26h</text><text x="1440" y="106" text-anchor="end">30h</text></g>
+    </g>
+  </svg>
+  <div style="display:grid;grid-template-columns:repeat(4,1fr);gap:22px;margin-top:30px">
+    <div class="card"><div style="font-size:44px;font-weight:800" class="t">1</div><div class="lbl">Bad squat → one cue → next rep <b class="g">“Better ✓”</b></div></div>
+    <div class="card"><div style="font-size:44px;font-weight:800" class="v">2</div><div class="lbl">A judge plays the TV game — <b>no controller</b></div></div>
+    <div class="card"><div style="font-size:44px;font-weight:800" class="g">3</div><div class="lbl">Calories burned <b>update today's meal plan</b></div></div>
+    <div class="card"><div style="font-size:44px;font-weight:800" class="a">4</div><div class="lbl">No-ball replay + <b>basketball make/miss</b></div></div>
+  </div>
+  <div style="display:flex;align-items:center;justify-content:space-between;margin-top:40px">
+    <div style="font-size:20px;color:var(--muted)"><b style="color:#fff">Next:</b> invisible net · kabaddi &amp; kho-kho games · multi-phone 3D · LBW</div>
+    <div style="font-size:30px;font-weight:800">One phone. <span class="t">Coach</span>. <span class="v">Console</span>. <span class="a">Umpire</span>.</div>
+  </div>
+</section>
+
+</body></html>
