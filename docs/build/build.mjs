@@ -53,13 +53,19 @@ const SECTIONS = [
   ["research/02-basketball-and-multisport-competitors.md", "Research · Basketball & multi-sport"],
   ["research/03-technical-feasibility.md", "Research · Technical feasibility"],
   ["research/04-market-data.md", "Research · Market data"],
+  ["research/05-cricket-officiating.md", "Research · Cricket officiating"],
+  ["research/06-volleyball.md", "Research · Volleyball"],
+  ["research/07-basketball.md", "Research · Basketball"],
+  ["research/08-multi-phone-system.md", "Research · Multi-phone system"],
+  ["research/09-broadcast-experience.md", "Research · Broadcast experience"],
+  ["research/10-training-and-market.md", "Research · Training and market"],
 ];
 
 const render = (md) => marked.parse(md, { gfm: true });
 const page = (title, body) =>
   `<!DOCTYPE html><html><head><meta charset="utf-8"><title>${title}</title><style>${CSS}</style></head><body>${body}</body></html>`;
 const cover = (title, items) => `<section class="cover"><div class="k">iQOO Builders Cup 2026</div>
-<div class="t">Pocket<span>DRS</span></div><div class="s">Pocket Decision Review System — an AI umpire on one phone</div>
+<div class="t">DS<span>S</span></div><div class="s">DRS for Street Sports — phones as the umpires, the net and the broadcast crew</div>
 <div class="d">${title}</div>${items ? `<ol>${items.map((i) => `<li>${i}</li>`).join("")}</ol>` : ""}</section>`;
 
 function pdf(name, html) {
@@ -78,4 +84,4 @@ for (const [file, title] of SECTIONS) {
 // combined handbook
 const body = cover("Ideation, product, architecture & research", SECTIONS.map((s) => s[1])) +
   SECTIONS.map(([file]) => `<section class="doc">${render(fs.readFileSync(path.join(ROOT, file), "utf8"))}</section>`).join("");
-pdf("PocketDRS_Documentation.pdf", page("PocketDRS — Documentation", body));
+pdf("DSS_Documentation.pdf", page("DSS — Documentation", body));
