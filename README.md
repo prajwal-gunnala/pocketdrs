@@ -40,14 +40,13 @@ Every street match has that one call: **out, or not out?** There is no neutral u
 ## The app
 
 <p align="center">
-  <img src="media/screens/01-home.jpg" width="16%" alt="Home: choose a sport">
-  <img src="media/screens/02-role.jpg" width="16%" alt="Choose this phone's role">
-  <img src="media/screens/03-map.jpg" width="16%" alt="Map the pitch: tap the crease corners">
-  <img src="media/screens/04-live.jpg" width="16%" alt="Live: NO BALL? call">
-  <img src="media/screens/05-review.jpg" width="16%" alt="Review: NO BALL">
-  <img src="media/screens/06-unsure.jpg" width="16%" alt="Review: UNSURE">
+  <img src="media/screens/03-map.jpg" width="30%" alt="Map the pitch: tap the 4 crease corners">
+  &nbsp;
+  <img src="media/screens/05-review.jpg" width="30%" alt="Review: NO BALL with slow-motion replay">
+  &nbsp;
+  <img src="media/screens/06-unsure.jpg" width="30%" alt="Review: UNSURE when the view is blocked">
 </p>
-<p align="center"><sub>Home · Phone role · Map the pitch · Live call · Review (NO BALL) · Review (UNSURE). Design concept renders; the working demo is in <a href="app-android/">app-android/</a>.</sub></p>
+<p align="center"><sub><b>Map the pitch</b> · <b>Review: NO BALL</b> · <b>Review: UNSURE</b> — design concept screens; the working demo is in <a href="app-android/">app-android/</a>.</sub></p>
 
 ## Sports
 
