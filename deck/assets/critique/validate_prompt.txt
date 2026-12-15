@@ -1,0 +1,21 @@
+Act as a strict hackathon judge AND a computer-vision engineer. Validate our pitch. Be blunt; say which points are strong, weak or wrong, and why.
+
+PRODUCT: "PocketDRS — Pocket Decision Review System". One Android phone on a tripod acts as an on-device, offline AI umpire for street/amateur cricket and basketball (pitch for the iQOO Builders Cup 2026, a phone-first AI hackathon; 30-hour build on a flagship phone).
+
+FLOW: Map (user taps crease/court lines once; OpenCV homography) → Track (CameraX 1.5 high-speed 120–240 fps clip in a rolling buffer, analysed after an appeal; YOLO nano INT8 via LiteRT on GPU/NPU for ball/stumps/bat/rim; ball trajectory via detection + physics fit, ByteTrack for players; MediaPipe Pose for feet) → Call (rules engine finds the decisive frame → OUT / NOT OUT / UNSURE + confidence + slow-mo replay with the line overlaid). Optional 2nd phone (software clock sync, <250 µs reported by Google's libsoftwaresync) for hidden angles. No video leaves the phone.
+
+SCOPE: Cricket — front-foot no-ball (BUILD), run-out (BUILD), stumping (STRETCH), LBW (ROADMAP, needs 2+ phones). Basketball — make/miss + shot chart (BUILD), travelling (BETA), double dribble (ROADMAP), contact fouls (not claimed). Roadmap: "invisible net" for volleyball/badminton.
+
+DATA WE CITE: pro DRS uses 6–10 high-speed cameras and costs ~₹10 lakh per match day in Indian domestic cricket (press reports); 4.87M grassroots matches and 12.4M active players scored on CricHeroes in 2025 (company-reported); tennis-ball vs leather-ball matches ≈ 2.5:1; 620M+ Indian smartphone owners; 1B+ cricket fans (ICC 2018).
+
+COMPETITION: Hawk-Eye (pro, many cameras); Khel.ai (league DRS, installed cameras, cloud processing); Fulltrack AI (single phone, LBW-focused, server processing ~90 s, trial in Darwin 2026); UMP (2-device backyard app, dormant); HomeCourt/SportsVisio (phone basketball make/miss only). Our position: only single-phone + offline + no-ball/run-out + two sports.
+
+BUSINESS: free for casual games; paid plans for box-cricket turfs, leagues, academies; shareable replay clips for growth.
+
+QUESTIONS:
+1. Technical validity: is single-phone front-foot no-ball and run-out detection at 120–240 fps realistic? Biggest failure modes and the best mitigations? Is "record then analyse" the right call?
+2. Is our positioning against Fulltrack AI defensible? What would a judge attack?
+3. Is the scope right for a 30-hour build? What would you cut or add to maximise the live demo's impact?
+4. Is the business model credible? Who pays first?
+5. Which of our claims or numbers sound weak or risky to say on stage?
+6. Top 5 changes to make this pitch win. Bullets, concise.

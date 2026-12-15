@@ -93,7 +93,29 @@ Phone side-on, square to the popping crease (square-leg position). Two taps defi
 | No USB-C video out on phone | Android TV companion app over Wi-Fi |
 | Mistaken verdicts hurt trust | Always show the frame + line; human confirms |
 
-## 8. Open questions to verify before the build
+## 8. What's possible today and what isn't (evidence)
+
+From `research/03-technical-feasibility.md`. 🟢 = evidence it works · 🟡 = plausible, unproven at our accuracy · 🔴 = no evidence it works on a phone today.
+
+| Capability | Status | Evidence / why |
+|---|---|---|
+| Slow-mo replay from a phone | 🟢 | CameraX 1.5 supports high-speed recording and slow-motion output directly |
+| Basketball make/miss | 🟢/🟡 | Shipping phone apps already do it (HomeCourt, SportsVisio); rim/ball datasets exist |
+| Crease/court mapping from taps | 🟡 | Standard homography; depends on a stable tripod — no published test found |
+| Front-foot no-ball | 🟡 | One self-reported paper (0.98 accuracy) and one hobby prototype; foot vs painted line is a near-pixel decision at distance |
+| Run-out | 🟡 | Classical-vision prototypes exist; ground-contact timing is the hard part; 240 fps helps |
+| YOLO nano INT8 on device | 🟡 | Flagship NPUs run in low milliseconds; mid-range chips 75–355 ms/frame — fine for record-then-analyse, not for live |
+| MediaPipe Pose for feet | 🟡 | No modern Android latency figures; small, blurred feet at distance untested |
+| High-speed capture (120/240 fps) | 🟡 | API is experimental and device-dependent; preview stays ~30 fps; live frame access reported unsupported |
+| Second-phone sync | 🟡 | < 250 µs reported on Pixel 2/3 (libsoftwaresync); untested with high-speed sessions |
+| Stumping | 🟡/🔴 | No paper found; keeper and batter often occlude the foot |
+| Ball tracking with ByteTrack alone | 🔴 | Kalman-based trackers drifted 31–114 px on a fast small ball in a published study → we use detection + physics fit |
+| Travelling / double dribble | 🔴 | No shipping product, public dataset or validated paper found |
+| LBW / 3D ball path from phones | 🔴 | No evidence of phone-based accuracy sufficient for LBW (Fulltrack runs it on servers) |
+
+**Bottom line:** a record-then-analyse **review assistant** with confidence and UNSURE is buildable. Binding, verdict-grade accuracy is not proven by anything we found — so PocketDRS assists the human umpire and never claims to replace one.
+
+## 9. Open questions to verify before the build
 - iQOO 16: high-speed (240 fps) support via CameraX, USB-C video-out support, NPU delegate availability.
 - Real on-device speed of Pose Landmarker and YOLO nano on the target phone.
 - Best public dataset licences for commercial use.

@@ -14,9 +14,12 @@ PocketDRS turns a phone on a tripod into a decision-review system for grassroots
 
 | Path | What |
 |---|---|
-| [`deck/PocketDRS_Pitch_Deck.pdf`](deck/PocketDRS_Pitch_Deck.pdf) | 9-slide pitch deck (PDF) |
+| [`deck/PocketDRS_Pitch_Deck.pdf`](deck/PocketDRS_Pitch_Deck.pdf) | 9-slide pitch deck (PDF, light theme) |
 | [`deck/src/pitch.html`](deck/src/pitch.html) | Deck source (HTML/CSS) — edit and rebuild |
 | [`deck/build.sh`](deck/build.sh) | Renders the PDF with headless Chrome |
+| [`deck/assets/`](deck/assets/) | Photos (AI-generated with Gemini, visible watermark kept), image prompts, heading font (Plus Jakarta Sans, OFL), design critique |
+| [`docs/pdf/`](docs/pdf/) | All docs as styled PDFs, incl. the combined **PocketDRS_Documentation.pdf** |
+| [`docs/build/`](docs/build/) | `node docs/build/build.mjs` renders the docs to PDF (run `npm ci` there first) |
 | [`docs/01-ideation.md`](docs/01-ideation.md) | How the idea evolved, team decisions, naming |
 | [`docs/02-product.md`](docs/02-product.md) | Problem, users, features, scope, business model |
 | [`docs/03-architecture.md`](docs/03-architecture.md) | System design, decision logic, stack, risks |

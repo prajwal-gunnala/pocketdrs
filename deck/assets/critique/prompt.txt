@@ -1,0 +1,9 @@
+You are a senior pitch-deck designer who has coached winning hackathon teams. Our current 9-slide pitch deck (dark navy theme, neon accent colours, small text, simple SVG line drawings, stat cards, a competitor table) is for a phone-first AI hackathon. The product is "PocketDRS — Pocket Decision Review System": a single smartphone on a tripod acts as an on-device AI umpire for street/amateur cricket (front-foot no-ball, run-out) and basketball (make/miss + shot chart). Pipeline: Map (tap crease/court lines) -> Track (high-fps clip, ball + pose detection) -> Call (verdict + confidence + slow-mo replay), all offline on the phone. Competitors: Hawk-Eye (6–10 pro cameras), Khel.ai (installed cameras, cloud), Fulltrack AI (1 phone, LBW only, server processing).
+
+We are redesigning it in a LIGHT theme with bigger fonts, real photos, and proper diagrams. Give concrete, specific advice:
+1. Best slide order and a one-line headline for each slide (max 9 slides).
+2. Light colour palette (hex codes) and font pairing that looks professional and sporty.
+3. For each slide: what visual/diagram to use (exact diagram type and its labels), what to cut.
+4. The 3 biggest weaknesses of the current deck as a judge would see them.
+5. Typography sizes for a 1600x900 slide (title, body, numbers, footnotes).
+Keep it practical and concise (bullets).
