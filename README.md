@@ -8,7 +8,6 @@ Turn the phones players already carry into the umpire, the replay system and the
 <i>Every match deserves a review.</i></p>
 
 <p align="center">
-  <a href="https://github.com/prajwal-gunnala/pocketdrs/actions/workflows/android.yml"><img alt="Android demo build" src="https://github.com/prajwal-gunnala/pocketdrs/actions/workflows/android.yml/badge.svg"></a>
   <img alt="status" src="https://img.shields.io/badge/status-concept%20%2B%20demo%20app-0D9488">
   <img alt="platform" src="https://img.shields.io/badge/platform-Android-0F172A">
   <img alt="offline" src="https://img.shields.io/badge/works-offline-0D9488">
@@ -175,7 +174,7 @@ flowchart LR
 | | |
 |---|---|
 | Build | AGP 8.7.3 · Gradle 8.9 · Kotlin 2.0.21 · compile/target SDK 35 · min SDK 26 |
-| Tests | 8 rule-engine unit tests, including the whole-foot Law 21.5.2 cases; run on every push by [CI](.github/workflows/android.yml), which also uploads the debug APK |
+| Tests | 8 rule-engine unit tests, including the whole-foot Law 21.5.2 cases; a [CI workflow](.github/workflows/android.yml) builds the APK and runs them (needs GitHub Actions enabled on the account) |
 | Known gaps | Placeholder detector; review verdict not yet tied to the recorded clip; 30 fps recording. Fix list: [docs/04-technical-review.md](docs/04-technical-review.md) §3 |
 
 ## Principles
